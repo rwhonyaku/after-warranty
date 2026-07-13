@@ -2,6 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { DysonStructuredData } from "../../../../components/DysonStructuredData";
+import { DysonSymptomLinks } from "../../../../components/DysonSymptomPage";
+import { DysonWarrantyFaq } from "../../../../components/DysonWarrantyFaq";
 import { ManufacturerPage } from "../../../../components/ManufacturerPage";
 import { PolicyTable } from "../../../../components/PolicyTable";
 import {
@@ -28,9 +31,9 @@ export async function generateMetadata({
   const regionLabel = regionLabels[region] ?? region.toUpperCase();
 
   return {
-    title: `Common Dyson Problems After Warranty in ${regionLabel}`,
+    title: `Common Dyson Problems After Warranty in ${regionLabel}: What They Mean`,
     description:
-      `A Dyson post-warranty problems guide for ${regionLabel}, focused on the symptoms owners search for most often and what those symptoms suggest about parts, repair scope, or replacement pressure.`,
+      `Independent guide to common Dyson problems after warranty in ${regionLabel}: pulsing, low suction, battery issues, power faults, repair cost, and claim limits.`,
     alternates: {
       canonical: `/dyson/common-problems/${region}`,
     },
@@ -43,6 +46,8 @@ export default function DysonCommonProblemsPage({ params }: { params: Promise<{ 
   if (!allowedRegions.includes(region)) {
     notFound();
   }
+  const pageTitle = `Common Dyson problems after warranty (${region.toUpperCase()})`;
+  const pageDescription = `Independent guide to common Dyson problems after warranty in ${region.toUpperCase()}: pulsing, low suction, battery issues, power faults, repair cost, and claim limits.`;
 
   const commonProblems = {
     headers: ["Part or area", "Typical symptom", "What that usually points to"],
@@ -66,36 +71,51 @@ export default function DysonCommonProblemsPage({ params }: { params: Promise<{ 
 
   return (
     <ManufacturerPage
-      title={`Dyson common problems (${region.toUpperCase()})`}
-      intro="A quick guide to the Dyson symptoms people search for most often after warranty, focused on whether each one still looks like a smaller fix or something more expensive."
+      title={pageTitle}
+      intro="A symptom guide for Dyson owners whose warranty question has turned into a practical problem: is this routine upkeep, a replacement part, a repair claim, or a bigger cost decision?"
       region={region}
       manufacturer="Dyson"
       extraNavItems={[{ name: "Parts", slug: "parts-support" }]}
     >
+      <DysonStructuredData
+        title={pageTitle}
+        description={pageDescription}
+        path={`/dyson/common-problems/${region}`}
+        region={region}
+      />
       <QuickAnswer
-        title="Short answer"
+        title="Common problems after warranty: short answer"
         bullets={[
-          "This page is about what the symptom is likely to turn into: routine upkeep, a replacement part, or a bigger repair.",
-          "Battery, filter, airflow, and power-cut symptoms do not all belong in the same repair category.",
-          "What makes it confusing is that symptom severity and repair severity are not the same thing: a blocked airflow path, a replacement part, or a repair that gets much bigger once the machine is opened up can all start from similar signs.",
+          "Battery, filter, airflow, suction, and power-cut symptoms do not all belong in the same warranty or repair category.",
+          "If the machine is still inside the stated warranty term, the first question is whether the symptom looks like a covered defect rather than wear, maintenance, damage, or a consumable part.",
+          "After warranty, the useful question is whether the symptom stays close to a part or grows into service, cost, or replacement pressure.",
         ]}
       >
         <p>
           Most people searching for common Dyson problems are already dealing
           with a machine that is pulsing, cutting out, losing suction, or not
-          holding charge. What they want to know is whether this sounds like a
-          smaller fix or the start of a more expensive repair. Once that starts
-          to narrow down, the next useful pages are usually{" "}
-          <Link href={`/dyson/repair-options/${region}`}>repair options</Link>{" "}
+          holding charge. If you need warranty status first, check{" "}
+          <Link href={`/dyson/warranty-expired/${region}`}>
+            Dyson warranty length and claim basics
+          </Link>. If the warranty is expired, the next useful pages are usually{" "}
+          <Link href={`/dyson/repair-options/${region}`}>
+            after-warranty service options
+          </Link>{" "}
           and{" "}
-          <Link href={`/dyson/cost-ranges/${region}`}>cost ranges</Link>. If
-          the symptom already makes the machine feel older or harder to justify,
+          <Link href={`/dyson/cost-ranges/${region}`}>repair cost context</Link>. If
+          the symptom makes the machine feel older or harder to justify,
           <Link href={`/dyson/replace-vs-repair/${region}`}>
             {" "}replace-vs-repair
           </Link>{" "}
           is usually the next decision page.
         </p>
       </QuickAnswer>
+
+      <DysonWarrantyFaq region={region} />
+
+      {region === "usa" && (
+        <DysonSymptomLinks title="Focused Dyson symptom pages after warranty" />
+      )}
 
       <h3>What different Dyson symptoms tend to signal</h3>
       <PolicyTable headers={commonProblems.headers} rows={commonProblems.rows} />
@@ -136,15 +156,15 @@ export default function DysonCommonProblemsPage({ params }: { params: Promise<{ 
           links={[
             {
               href: `/dyson/repair-options/${region}`,
-              label: "Dyson repair options and service paths",
+              label: "Dyson repair warranty and service options",
             },
             {
               href: `/dyson/cost-ranges/${region}`,
-              label: "Dyson repair cost ranges",
+              label: "Dyson repair costs after warranty",
             },
             {
               href: `/dyson/replace-vs-repair/${region}`,
-              label: "Dyson replace vs. repair",
+              label: "Are Dyson repairs worth it after warranty?",
             },
             {
               href: `/dyson/parts-support/${region}`,

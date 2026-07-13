@@ -13,6 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'cost-ranges', 
     'replace-vs-repair'
   ];
+  const dysonSymptomPages = [
+    'battery-not-holding-charge',
+    'keeps-pulsing',
+    'loses-suction',
+    'wont-turn-on',
+    'cutting-out',
+  ];
 
   const corePages = [
     "/",
@@ -30,6 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...((brand === "dyson" || brand === "shark")
       ? [
           ...(brand === "dyson" ? [`/${brand}/out-of-warranty`] : []),
+          ...(brand === "dyson"
+            ? dysonSymptomPages.map((page) => `/${brand}/${page}/usa`)
+            : []),
           ...regions.map((region) => `/${brand}/parts-support/${region}`),
         ]
       : []),

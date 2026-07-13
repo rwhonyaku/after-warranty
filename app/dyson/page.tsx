@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { DysonStructuredData } from "../../components/DysonStructuredData";
+import { DysonSymptomLinks } from "../../components/DysonSymptomPage";
+import { DysonWarrantyFaq } from "../../components/DysonWarrantyFaq";
 import { ManufacturerPage } from "../../components/ManufacturerPage";
 import { Sources } from "../../components/Sources";
 
 export const metadata = {
-  title: "Dyson Warranty, Repair, and Post-Warranty Questions | After-Warranty.com",
+  title: "Dyson Warranty: How Long It Lasts, Claims, and After-Warranty Repair",
   description:
-    "Independent Dyson reference for warranty, expired-warranty, repair-cost, common-problem, and replace-vs-repair questions, with clear routing on what to check next.",
+    "Independent guide to Dyson warranty length, lifetime-warranty myths, vacuum coverage, warranty claims, and what repair or service looks like after expiration.",
   alternates: {
     canonical: "/dyson",
   },
@@ -30,27 +33,34 @@ const subPages = [
 export default function DysonHubPage() {
   return (
     <ManufacturerPage
-      title="Dyson post-warranty reference"
-      intro="Independent reference for the Dyson questions people usually end up searching once warranty, repair, and support start overlapping: what the warranty actually means, what changes after it ends, and which page answers the next decision."
+      title="Dyson warranty length, claims, and repair after expiration"
+      intro="Start here if you are trying to decode a broad Dyson warranty search: how long coverage usually lasts, why there is no lifetime warranty, what a warranty claim can cover, and what changes once repair becomes your cost."
       region="Global"
       manufacturer="Dyson"
     >
+      <DysonStructuredData
+        title="Dyson warranty length, claims, and repair after expiration"
+        description="Independent Dyson warranty guide covering warranty length, lifetime-warranty myths, claims, vacuum coverage, after-warranty service, and repair-versus-replacement next steps."
+        path="/dyson"
+        pageType="CollectionPage"
+      />
       <section className="surface-card">
-        <h3>Short answer</h3>
+        <h3>Dyson warranty: the fast answer</h3>
         <p>
-          Most people searching for Dyson warranty or Dyson repair warranty are
-          not looking for a full policy document. They are usually trying to
-          work out one of a few things: whether Dyson coverage still applies,
-          what changes once it expires, whether a repair claim has turned into a
-          paid repair, or which page to read next if the machine is already
-          showing common post-warranty problems.
+          Dyson does not have a lifetime warranty. Most Dyson warranty answers
+          start with the product category: many cordless vacuums and hair-care
+          products are commonly treated as 2-year warranty products, while
+          corded vacuums can have longer coverage. After expiration, the
+          question usually changes from &quot;am I covered?&quot; to whether this is a
+          paid parts issue, an after-warranty service case, a repair-cost
+          problem, or a replacement decision.
         </p>
         <div className="topic-list" style={{ marginTop: "14px" }}>
           <Link href="/dyson/warranty-expired/usa">
-            Dyson warranty expired: what changes now (USA)
+            How long is Dyson warranty? USA warranty and claims
           </Link>
           <Link href="/dyson/warranty-expired/uk">
-            Dyson warranty expired: what changes now (UK)
+            Dyson warranty UK: length, claims, and expiration
           </Link>
           <Link href="/dyson/common-problems/usa">
             Dyson common problems after warranty
@@ -59,13 +69,15 @@ export default function DysonHubPage() {
             Dyson repair cost ranges after warranty
           </Link>
           <Link href="/dyson/repair-options/usa">
-            Dyson repair options after warranty
+            Dyson after warranty service and repair options
           </Link>
           <Link href="/dyson/replace-vs-repair/usa">
-            Dyson replace vs repair framework
+            Are Dyson repairs worth it after warranty?
           </Link>
         </div>
       </section>
+
+      <DysonWarrantyFaq />
 
       <section className="section-stack">
         <div className="section-heading">
@@ -117,16 +129,16 @@ export default function DysonHubPage() {
               Dyson out of warranty: what changes now
             </Link>
             <Link href="/dyson/warranty-expired/usa">
-              Dyson warranty expired: what changes now (USA)
+              How long is Dyson warranty? USA warranty and claims
             </Link>
             <Link href="/dyson/warranty-expired/uk">
-              Dyson warranty expired: what changes now (UK)
+              Dyson warranty UK: length, claims, and expiration
             </Link>
             <Link href="/dyson/cost-ranges/usa">
               Dyson repair cost ranges after warranty
             </Link>
             <Link href="/dyson/repair-options/usa">
-              Dyson repair options after warranty
+              Dyson after warranty service and repair options
             </Link>
             <Link href="/dyson/parts-support/usa">
               Dyson parts and support options
@@ -141,16 +153,29 @@ export default function DysonHubPage() {
               Common Dyson problems after warranty
             </Link>
             <Link href="/dyson/replace-vs-repair/usa">
-              Dyson replace vs repair framework
+              Are Dyson repairs worth it after warranty?
             </Link>
             <Link href="/dyson/repair-options/usa">
-              Dyson repair options after warranty
+              Dyson repair after warranty
             </Link>
             <Link href="/dyson/parts-support/usa">
               Dyson spare parts and support help
             </Link>
           </div>
         </article>
+      </section>
+
+      <section className="surface-card">
+        <h3>Start with the symptom if the machine is already acting up</h3>
+        <p>
+          If the warranty question has already turned into a machine problem,
+          these pages help separate smaller upkeep or parts issues from repairs
+          that may involve the main body, power path, or a bigger
+          repair-versus-replacement decision.
+        </p>
+        <div style={{ marginTop: "14px" }}>
+          <DysonSymptomLinks title="Dyson symptom pages after warranty" />
+        </div>
       </section>
 
       <section className="section-stack">
@@ -205,8 +230,21 @@ export default function DysonHubPage() {
         </p>
       </section>
 
+      <section className="editorial-note">
+        <strong>How this Dyson guide is assembled.</strong>
+        <p>
+          The factual base is official Dyson warranty, support, parts, and
+          repair information. The added value here is the independent consumer
+          interpretation: separating warranty length from warranty claims,
+          separating warranty claims from paid service, and routing owners to
+          cost or replace-versus-repair guidance when the official support page
+          no longer answers the practical decision.
+        </p>
+      </section>
+
       <Sources
         items={[
+          { label: "Dyson Limited Warranty Terms", href: "https://www.dyson.com/inside-dyson/terms/the-dyson-limited-warranty" },
           { label: "Dyson Global Support", href: "https://www.dyson.com/support" },
           { label: "Dyson Spare Parts", href: "https://www.dyson.com/spare-parts" },
         ]}

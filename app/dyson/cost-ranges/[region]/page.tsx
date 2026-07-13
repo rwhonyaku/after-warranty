@@ -2,6 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { DysonStructuredData } from "../../../../components/DysonStructuredData";
+import { DysonSymptomLinks } from "../../../../components/DysonSymptomPage";
+import { DysonWarrantyFaq } from "../../../../components/DysonWarrantyFaq";
 import { ManufacturerPage } from "../../../../components/ManufacturerPage";
 import { PolicyTable } from "../../../../components/PolicyTable";
 import {
@@ -28,9 +31,9 @@ export async function generateMetadata({
   const regionLabel = regionLabels[region] ?? region.toUpperCase();
 
   return {
-    title: `Dyson Repair Cost Ranges in ${regionLabel}`,
+    title: `Dyson Repair Cost After Warranty in ${regionLabel}: What Changes`,
     description:
-      `Dyson repair-cost context for ${regionLabel}, focused on which kinds of faults stay limited and which ones tend to move into larger service or replacement decisions.`,
+      `Independent Dyson repair-cost guide for ${regionLabel}: what happens after warranty, which repairs stay contained, and when replacement starts to make sense.`,
     alternates: {
       canonical: `/dyson/cost-ranges/${region}`,
     },
@@ -43,6 +46,8 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
   if (!allowedRegions.includes(region)) {
     notFound();
   }
+  const pageTitle = `Dyson repair cost after warranty (${region.toUpperCase()})`;
+  const pageDescription = `Independent Dyson repair-cost guide for ${region.toUpperCase()}: what happens after warranty, which repairs stay contained, and when replacement starts to make sense.`;
 
   const partsData = {
     headers: ["Fault or part category", "How big the cost can feel", "What makes it grow"],
@@ -66,28 +71,44 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
 
   return (
     <ManufacturerPage
-      title={`Dyson cost ranges (${region.toUpperCase()})`}
-      intro="A clearer look at which Dyson repairs stay manageable and which ones start moving into replacement-level cost."
+      title={pageTitle}
+      intro="Once a Dyson warranty claim becomes a paid repair question, the useful answer is not one exact price. It is whether the fault looks like a contained part, formal service, or replacement-level spend."
       region={region}
       manufacturer="Dyson"
       extraNavItems={[{ name: "Parts", slug: "parts-support" }]}
     >
+      <DysonStructuredData
+        title={pageTitle}
+        description={pageDescription}
+        path={`/dyson/cost-ranges/${region}`}
+        region={region}
+      />
       <QuickAnswer
-        title="Short answer"
+        title="Repair cost after warranty: short answer"
         bullets={[
-          "This page is not a quote sheet. It is meant to show which Dyson repairs stay fairly contained and which ones get expensive fast.",
-          "A battery or accessory question is not priced the same way as a main-body or service-only repair.",
-          "The surprise is often not the part itself, but the point where the repair stops being a simple swap and starts carrying service or assembly cost.",
+          "Dyson repair cost after warranty depends mostly on whether the fault is a small part, a larger assembly, or a formal service case.",
+          "Battery, charger, filter, and accessory issues are not the same kind of cost decision as main-body or internal faults.",
+          "If the repair starts competing with replacement value, move from price-checking to a replace-versus-repair decision.",
         ]}
       >
         <p>
-          Most people searching for Dyson repair cost are trying to work out
-          whether this still looks like normal upkeep or whether the repair is
-          getting big enough that replacing the machine starts to make more
-          sense. That usually gets clearer when this page is read alongside{" "}
-          <Link href={`/dyson/repair-options/${region}`}>repair options</Link>.
+          If you arrived from a Dyson warranty search, first confirm whether
+          coverage still applies on the{" "}
+          <Link href={`/dyson/warranty-expired/${region}`}>
+            warranty length and claim page
+          </Link>. If the warranty is expired, compare{" "}
+          <Link href={`/dyson/repair-options/${region}`}>
+            after-warranty service options
+          </Link>{" "}
+          before treating any repair cost as a simple one-part price.
         </p>
       </QuickAnswer>
+
+      <DysonWarrantyFaq region={region} />
+
+      {region === "usa" && (
+        <DysonSymptomLinks title="Symptom pages that often lead to repair-cost questions" />
+      )}
 
       <h3>Which repair categories stay contained and which ones expand</h3>
       <PolicyTable headers={partsData.headers} rows={partsData.rows} />
@@ -157,11 +178,11 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
           links={[
             {
               href: `/dyson/repair-options/${region}`,
-              label: "Dyson repair options and service paths",
+              label: "Dyson repair warranty and service options",
             },
             {
               href: `/dyson/replace-vs-repair/${region}`,
-              label: "Dyson replace vs. repair",
+              label: "Are Dyson repairs worth it after warranty?",
             },
             {
               href: `/dyson/common-problems/${region}`,

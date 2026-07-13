@@ -2,6 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { DysonStructuredData } from "../../../../components/DysonStructuredData";
+import { DysonSymptomLinks } from "../../../../components/DysonSymptomPage";
+import { DysonWarrantyFaq } from "../../../../components/DysonWarrantyFaq";
 import { ManufacturerPage } from "../../../../components/ManufacturerPage";
 import { PolicyTable } from "../../../../components/PolicyTable";
 import {
@@ -28,9 +31,9 @@ export async function generateMetadata({
   const regionLabel = regionLabels[region] ?? region.toUpperCase();
 
   return {
-    title: `Dyson Repair Options in ${regionLabel}`,
+    title: `Dyson After-Warranty Service and Repair Options in ${regionLabel}`,
     description:
-      `Compare Dyson repair options in ${regionLabel}, including official service, support-led repair handling, independent repair, and owner-managed parts replacement.`,
+      `Independent guide to Dyson after-warranty service in ${regionLabel}: warranty claim limits, official support, independent repair, parts replacement, and cost tradeoffs.`,
     alternates: {
       canonical: `/dyson/repair-options/${region}`,
     },
@@ -43,6 +46,8 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
   if (!allowedRegions.includes(region)) {
     notFound();
   }
+  const pageTitle = `Dyson after-warranty service and repair options (${region.toUpperCase()})`;
+  const pageDescription = `Independent guide to Dyson after-warranty service in ${region.toUpperCase()}, including warranty claim limits, official support, independent repair, parts replacement, and cost tradeoffs.`;
 
   const repairPathways = {
     headers: ["Pathway", "What usually happens", "What changes the decision"],
@@ -65,33 +70,46 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
 
   return (
     <ManufacturerPage
-      title={`Dyson repair options (${region.toUpperCase()})`}
-      intro="A look at the repair paths Dyson owners end up weighing once the problem moves past a simple warranty question and into paid service, local repair, or a part replacement."
+      title={pageTitle}
+      intro="If the warranty no longer answers the question, the next step is choosing the right repair path: official Dyson service, support-led handling, independent repair, or a parts-first fix."
       region={region}
       manufacturer="Dyson"
       extraNavItems={[{ name: "Parts", slug: "parts-support" }]}
     >
+      <DysonStructuredData
+        title={pageTitle}
+        description={pageDescription}
+        path={`/dyson/repair-options/${region}`}
+        region={region}
+      />
       <QuickAnswer
-        title="Short answer"
+        title="After-warranty service: short answer"
         bullets={[
-          "This page is not just about repair price. It is about whether the fault belongs with official service, a local repair shop, or a simple replacement part.",
-          "Official service matters most when the issue may involve internal assemblies or support-only parts access.",
-          "The hard part is that the same symptom can sound minor at first and then turn into a much bigger repair once parts access, service format, or assembly scope become clear.",
+          "A Dyson warranty claim is different from after-warranty service: once coverage is expired, the same issue may become a paid repair or paid parts question.",
+          "Official service matters most when the issue may involve internal assemblies, support-only parts access, or model-specific handling.",
+          "Independent repair or parts replacement can make sense when the fault is clearly narrower than a full service case.",
         ]}
       >
         <p>
-          Most people looking at Dyson repair options are already trying to
-          keep the problem from getting more expensive. What makes it difficult
-          is that not every route is solving the same size of repair. An
-          obvious battery issue and an intermittent shutdown are not the same
-          kind of repair decision, even if both start with the same search for
-          help. If the issue still sounds more like a part than a full repair,{" "}
+          Most people searching for after warranty service are trying to work
+          out whether the machine still belongs with Dyson support, a local
+          repair route, a replacement part, or a replacement decision. If you
+          still need to confirm warranty status first, start with{" "}
+          <Link href={`/dyson/warranty-expired/${region}`}>
+            Dyson warranty length and claim basics
+          </Link>. If the issue sounds more like a part than a full repair,{" "}
           <Link href={`/dyson/parts-support/${region}`}>
             parts and support options
           </Link>{" "}
           may be the better next stop.
         </p>
       </QuickAnswer>
+
+      <DysonWarrantyFaq region={region} />
+
+      {region === "usa" && (
+        <DysonSymptomLinks title="Symptom pages that often lead to repair options" />
+      )}
 
       <h3>Why different repair routes solve different versions of the problem</h3>
       <PolicyTable headers={repairPathways.headers} rows={repairPathways.rows} />
@@ -108,7 +126,7 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
           solving the same problem. Official service may price the job as a
           larger assembly or full machine servicing, while an independent
           repair may be trying to fix a narrower fault. Parts access can also
-          change the size of the repair itself. That is why the "same repair"
+          change the size of the repair itself. That is why the &quot;same repair&quot;
           often is not actually the same repair. That is also why{" "}
           <Link href={`/dyson/cost-ranges/${region}`}>cost ranges</Link> and{" "}
           <Link href={`/dyson/replace-vs-repair/${region}`}>
@@ -133,7 +151,7 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
           links={[
             {
               href: `/dyson/cost-ranges/${region}`,
-              label: "Dyson repair cost ranges",
+              label: "Dyson repair costs after warranty",
             },
             {
               href: `/dyson/common-problems/${region}`,
@@ -141,7 +159,7 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
             },
             {
               href: `/dyson/replace-vs-repair/${region}`,
-              label: "Dyson replace vs. repair",
+              label: "Are Dyson repairs worth it after warranty?",
             },
             {
               href: `/dyson/parts-support/${region}`,

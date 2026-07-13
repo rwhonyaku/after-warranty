@@ -2,6 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { DysonStructuredData } from "../../../../components/DysonStructuredData";
+import { DysonSymptomLinks } from "../../../../components/DysonSymptomPage";
+import { DysonWarrantyFaq } from "../../../../components/DysonWarrantyFaq";
 import { ManufacturerPage } from "../../../../components/ManufacturerPage";
 import { PolicyTable } from "../../../../components/PolicyTable";
 import {
@@ -28,9 +31,9 @@ export async function generateMetadata({
   const regionLabel = regionLabels[region] ?? region.toUpperCase();
 
   return {
-    title: `Dyson Replace vs Repair in ${regionLabel}`,
+    title: `Dyson Repair or Replace After Warranty in ${regionLabel}`,
     description:
-      `A Dyson replace-versus-repair guide for ${regionLabel}, focused on when a repair still makes sense and when the cost starts to feel too high for the machine.`,
+      `Independent Dyson repair-or-replace guide for ${regionLabel}: what warranty expiration changes, when repair still makes sense, and when replacement is more rational.`,
     alternates: {
       canonical: `/dyson/replace-vs-repair/${region}`,
     },
@@ -43,6 +46,8 @@ export default function DysonReplacePage({ params }: { params: Promise<{ region:
   if (!allowedRegions.includes(region)) {
     notFound();
   }
+  const pageTitle = `Dyson repair or replace after warranty (${region.toUpperCase()})`;
+  const pageDescription = `Independent Dyson repair-or-replace guide for ${region.toUpperCase()}: what warranty expiration changes, when repair still makes sense, and when replacement is more rational.`;
 
   const decisionData = {
     headers: ["Decision factor", "Repair still makes sense when...", "Replacement starts to make more sense when..."],
@@ -65,35 +70,46 @@ export default function DysonReplacePage({ params }: { params: Promise<{ region:
 
   return (
     <ManufacturerPage
-      title={`Dyson replace vs. repair (${region.toUpperCase()})`}
-      intro="A simple way to judge when a repair still makes sense and when it starts competing with replacement-level cost."
+      title={pageTitle}
+      intro="When the Dyson warranty no longer covers the problem, the real question becomes whether one more repair restores enough value or whether replacement is now the cleaner decision."
       region={region}
       manufacturer="Dyson"
       extraNavItems={[{ name: "Parts", slug: "parts-support" }]}
     >
+      <DysonStructuredData
+        title={pageTitle}
+        description={pageDescription}
+        path={`/dyson/replace-vs-repair/${region}`}
+        region={region}
+      />
       <QuickAnswer
-        title="Short answer"
+        title="Repair or replace: short answer"
         bullets={[
-          "This is not a policy question. It is a judgment call about whether the repair still makes sense for the machine you have.",
-          "Repair makes more sense when the fault is narrow and the rest of the machine still feels solid.",
-          "What makes this hard is that the quoted repair may fix the current problem without fixing the rest of the wear, weaker runtime, or the chance of another bill later.",
+          "Repair makes more sense when the fault is narrow, the machine is otherwise strong, and the likely fix is not service-heavy.",
+          "Replacement starts to look more rational when the issue involves the main body, repeat faults, weak runtime, or a repair that competes with the value of a newer machine.",
+          "If you are still inside the stated warranty term, resolve the warranty claim question before using this page.",
         ]}
       >
         <p>
-          Most people land on replace-versus-repair after a quote or a likely
-          fault has already made the machine feel expensive. The real question
-          is not repair versus replacement overall, but whether this repair
-          still makes sense on this machine now. That usually depends on both
-          the likely{" "}
+          Most people land here after a warranty claim has become a paid repair
+          or after the machine starts showing problems out of warranty. If the
+          main question is still coverage, start with{" "}
+          <Link href={`/dyson/warranty-expired/${region}`}>
+            Dyson warranty length and expiration
+          </Link>
+          . If coverage is already out, the decision usually depends on the{" "}
           <Link href={`/dyson/cost-ranges/${region}`}>repair cost</Link> and
           the kind of{" "}
           <Link href={`/dyson/repair-options/${region}`}>repair path</Link> the
-          machine is now headed toward. If the situation still feels broader
-          than one repair quote,{" "}
-          <Link href="/dyson/out-of-warranty">Dyson out of warranty</Link>{" "}
-          gives the bigger picture first.
+          machine is now headed toward.
         </p>
       </QuickAnswer>
+
+      <DysonWarrantyFaq region={region} />
+
+      {region === "usa" && (
+        <DysonSymptomLinks title="Symptom pages that often lead to replace-or-repair decisions" />
+      )}
 
       <h3>What makes a repair still worth it or too expensive to ignore</h3>
       <PolicyTable headers={decisionData.headers} rows={decisionData.rows} />
@@ -133,15 +149,15 @@ export default function DysonReplacePage({ params }: { params: Promise<{ region:
           links={[
             {
               href: `/dyson/cost-ranges/${region}`,
-              label: "Dyson repair cost ranges",
+              label: "Dyson repair costs after warranty",
             },
             {
               href: `/dyson/repair-options/${region}`,
-              label: "Dyson repair options and service paths",
+              label: "Dyson repair warranty and service options",
             },
             {
               href: `/dyson/warranty-expired/${region}`,
-              label: "Dyson warranty expired: what changes now",
+              label: "Dyson warranty claim after expiration",
             },
             {
               href: `/dyson/parts-support/${region}`,
