@@ -48,6 +48,12 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
   }
   const pageTitle = `Dyson after-warranty service and repair options (${region.toUpperCase()})`;
   const pageDescription = `Independent guide to Dyson after-warranty service in ${region.toUpperCase()}, including warranty claim limits, official support, independent repair, parts replacement, and cost tradeoffs.`;
+  const warrantyStatusHref =
+    region === "uk" ? "/dyson/warranty/uk" : `/dyson/warranty-expired/${region}`;
+  const warrantyStatusLabel =
+    region === "uk"
+      ? "Dyson warranty UK length and claim basics"
+      : "Dyson warranty length and claim basics";
 
   const repairPathways = {
     headers: ["Pathway", "What usually happens", "What changes the decision"],
@@ -95,9 +101,8 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
           out whether the machine still belongs with Dyson support, a local
           repair route, a replacement part, or a replacement decision. If you
           still need to confirm warranty status first, start with{" "}
-          <Link href={`/dyson/warranty-expired/${region}`}>
-            Dyson warranty length and claim basics
-          </Link>. If the issue sounds more like a part than a full repair,{" "}
+          <Link href={warrantyStatusHref}>{warrantyStatusLabel}</Link>. If the
+          issue sounds more like a part than a full repair,{" "}
           <Link href={`/dyson/parts-support/${region}`}>
             parts and support options
           </Link>{" "}
@@ -149,6 +154,10 @@ export default function DysonRepairOptionsPage({ params }: { params: Promise<{ r
         <RelatedLinks
           title="Next pages once the route starts affecting cost or replacement pressure"
           links={[
+            {
+              href: warrantyStatusHref,
+              label: warrantyStatusLabel,
+            },
             {
               href: `/dyson/cost-ranges/${region}`,
               label: "Dyson repair costs after warranty",

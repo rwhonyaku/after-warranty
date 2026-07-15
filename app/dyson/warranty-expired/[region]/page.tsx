@@ -147,6 +147,20 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
 
       <DysonWarrantyFaq region={region} />
 
+      {region === "uk" && (
+        <section className="editorial-note">
+          <strong>Looking for warranty length first?</strong>
+          <p>
+            This page focuses on what changes after coverage ends. For the
+            broader UK warranty question, start with{" "}
+            <Link href="/dyson/warranty/uk">
+              how long Dyson warranty lasts in the UK
+            </Link>
+            , then come back here if the guarantee period has already passed.
+          </p>
+        </section>
+      )}
+
       <section className="surface-card">
         <h3>How to read a Dyson warranty claim</h3>
         <p>
@@ -313,6 +327,14 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
         <RelatedLinks
           title="Where to go once coverage is no longer the main question"
           links={[
+            ...(region === "uk"
+              ? [
+                  {
+                    href: "/dyson/warranty/uk",
+                    label: "Dyson warranty UK: how long it lasts",
+                  },
+                ]
+              : []),
             {
               href: `/dyson/repair-options/${region}`,
               label: "Dyson repair warranty and service options",

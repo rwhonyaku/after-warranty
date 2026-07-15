@@ -48,6 +48,12 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
   }
   const pageTitle = `Dyson repair cost after warranty (${region.toUpperCase()})`;
   const pageDescription = `Independent Dyson repair-cost guide for ${region.toUpperCase()}: what happens after warranty, which repairs stay contained, and when replacement starts to make sense.`;
+  const warrantyStatusHref =
+    region === "uk" ? "/dyson/warranty/uk" : `/dyson/warranty-expired/${region}`;
+  const warrantyStatusLabel =
+    region === "uk"
+      ? "Dyson warranty UK length and claim basics"
+      : "Dyson warranty length and claim basics";
 
   const partsData = {
     headers: ["Fault or part category", "How big the cost can feel", "What makes it grow"],
@@ -94,9 +100,8 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
         <p>
           If you arrived from a Dyson warranty search, first confirm whether
           coverage still applies on the{" "}
-          <Link href={`/dyson/warranty-expired/${region}`}>
-            warranty length and claim page
-          </Link>. If the warranty is expired, compare{" "}
+          <Link href={warrantyStatusHref}>{warrantyStatusLabel}</Link>. If the
+          warranty is expired, compare{" "}
           <Link href={`/dyson/repair-options/${region}`}>
             after-warranty service options
           </Link>{" "}
@@ -176,6 +181,10 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
         <RelatedLinks
           title="Next pages when cost stops being just a price question"
           links={[
+            {
+              href: warrantyStatusHref,
+              label: warrantyStatusLabel,
+            },
             {
               href: `/dyson/repair-options/${region}`,
               label: "Dyson repair warranty and service options",

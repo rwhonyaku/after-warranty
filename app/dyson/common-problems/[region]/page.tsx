@@ -48,6 +48,12 @@ export default function DysonCommonProblemsPage({ params }: { params: Promise<{ 
   }
   const pageTitle = `Common Dyson problems after warranty (${region.toUpperCase()})`;
   const pageDescription = `Independent guide to common Dyson problems after warranty in ${region.toUpperCase()}: pulsing, low suction, battery issues, power faults, repair cost, and claim limits.`;
+  const warrantyStatusHref =
+    region === "uk" ? "/dyson/warranty/uk" : `/dyson/warranty-expired/${region}`;
+  const warrantyStatusLabel =
+    region === "uk"
+      ? "Dyson warranty UK length and claim basics"
+      : "Dyson warranty length and claim basics";
 
   const commonProblems = {
     headers: ["Part or area", "Typical symptom", "What that usually points to"],
@@ -95,9 +101,8 @@ export default function DysonCommonProblemsPage({ params }: { params: Promise<{ 
           Most people searching for common Dyson problems are already dealing
           with a machine that is pulsing, cutting out, losing suction, or not
           holding charge. If you need warranty status first, check{" "}
-          <Link href={`/dyson/warranty-expired/${region}`}>
-            Dyson warranty length and claim basics
-          </Link>. If the warranty is expired, the next useful pages are usually{" "}
+          <Link href={warrantyStatusHref}>{warrantyStatusLabel}</Link>. If the
+          warranty is expired, the next useful pages are usually{" "}
           <Link href={`/dyson/repair-options/${region}`}>
             after-warranty service options
           </Link>{" "}
@@ -154,6 +159,10 @@ export default function DysonCommonProblemsPage({ params }: { params: Promise<{ 
         <RelatedLinks
           title="Next pages once the symptom starts narrowing the real problem"
           links={[
+            {
+              href: warrantyStatusHref,
+              label: warrantyStatusLabel,
+            },
             {
               href: `/dyson/repair-options/${region}`,
               label: "Dyson repair warranty and service options",

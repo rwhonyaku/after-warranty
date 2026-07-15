@@ -48,6 +48,12 @@ export default function DysonReplacePage({ params }: { params: Promise<{ region:
   }
   const pageTitle = `Dyson repair or replace after warranty (${region.toUpperCase()})`;
   const pageDescription = `Independent Dyson repair-or-replace guide for ${region.toUpperCase()}: what warranty expiration changes, when repair still makes sense, and when replacement is more rational.`;
+  const warrantyStatusHref =
+    region === "uk" ? "/dyson/warranty/uk" : `/dyson/warranty-expired/${region}`;
+  const warrantyStatusLabel =
+    region === "uk"
+      ? "Dyson warranty UK length and expiration"
+      : "Dyson warranty length and expiration";
 
   const decisionData = {
     headers: ["Decision factor", "Repair still makes sense when...", "Replacement starts to make more sense when..."],
@@ -94,10 +100,8 @@ export default function DysonReplacePage({ params }: { params: Promise<{ region:
           Most people land here after a warranty claim has become a paid repair
           or after the machine starts showing problems out of warranty. If the
           main question is still coverage, start with{" "}
-          <Link href={`/dyson/warranty-expired/${region}`}>
-            Dyson warranty length and expiration
-          </Link>
-          . If coverage is already out, the decision usually depends on the{" "}
+          <Link href={warrantyStatusHref}>{warrantyStatusLabel}</Link>. If
+          coverage is already out, the decision usually depends on the{" "}
           <Link href={`/dyson/cost-ranges/${region}`}>repair cost</Link> and
           the kind of{" "}
           <Link href={`/dyson/repair-options/${region}`}>repair path</Link> the
@@ -156,8 +160,11 @@ export default function DysonReplacePage({ params }: { params: Promise<{ region:
               label: "Dyson repair warranty and service options",
             },
             {
-              href: `/dyson/warranty-expired/${region}`,
-              label: "Dyson warranty claim after expiration",
+              href: warrantyStatusHref,
+              label:
+                region === "uk"
+                  ? "Dyson warranty UK length and claims"
+                  : "Dyson warranty claim after expiration",
             },
             {
               href: `/dyson/parts-support/${region}`,

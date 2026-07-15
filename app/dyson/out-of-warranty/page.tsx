@@ -127,7 +127,9 @@ export default function DysonOutOfWarrantyPage() {
           <Link href="/dyson">Dyson regional section</Link>. If the main
           question is already whether the machine still looks worth fixing, the
           next useful pages are the repair-cost and replace-vs-repair pages in
-          that section.
+          that section. For UK searches about warranty length, use the{" "}
+          <Link href="/dyson/warranty/uk">Dyson warranty UK guide</Link>{" "}
+          before moving into out-of-warranty repair decisions.
         </p>
       </QuickAnswer>
 
@@ -170,8 +172,12 @@ export default function DysonOutOfWarrantyPage() {
         />
 
         <RelatedLinks
-          title="Best next pages (USA entry points)"
+          title="Best next pages"
           links={[
+            {
+              href: "/dyson/warranty/uk",
+              label: "Dyson warranty UK: how long it lasts",
+            },
             {
               href: "/dyson/warranty-expired/usa",
               label: "Dyson warranty expired: what changes now",

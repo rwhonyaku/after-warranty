@@ -88,7 +88,18 @@ export default function DysonPartsSupportPage({ params }: { params: Promise<{ re
           than a straightforward part swap, the next useful pages are{" "}
           <Link href={`/dyson/repair-options/${region}`}>repair options</Link>{" "}
           and{" "}
-          <Link href={`/dyson/cost-ranges/${region}`}>cost ranges</Link>.
+          <Link href={`/dyson/cost-ranges/${region}`}>cost ranges</Link>. If
+          you still need to check whether this is a warranty claim or a parts
+          issue, start with{" "}
+          <Link
+            href={
+              region === "uk"
+                ? "/dyson/warranty/uk"
+                : `/dyson/warranty-expired/${region}`
+            }
+          >
+            Dyson warranty length and claim basics
+          </Link>.
         </p>
       </QuickAnswer>
 
@@ -125,6 +136,16 @@ export default function DysonPartsSupportPage({ params }: { params: Promise<{ re
         <RelatedLinks
           title="Next pages when parts lookup stops answering the problem"
           links={[
+            {
+              href:
+                region === "uk"
+                  ? "/dyson/warranty/uk"
+                  : `/dyson/warranty-expired/${region}`,
+              label:
+                region === "uk"
+                  ? "Dyson warranty UK: how long it lasts"
+                  : "Dyson warranty claim after expiration",
+            },
             {
               href: `/dyson/repair-options/${region}`,
               label: "Dyson repair options and service paths",

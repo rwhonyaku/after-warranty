@@ -490,7 +490,7 @@ const relatedLinks = [
   { href: "/dyson", label: "Dyson warranty and repair question hub" },
   {
     href: "/dyson/warranty-expired/usa",
-    label: "Dyson warranty expired: what changes now",
+    label: "Dyson warranty claim after expiration",
   },
   {
     href: "/dyson/common-problems/usa",
@@ -498,15 +498,15 @@ const relatedLinks = [
   },
   {
     href: "/dyson/cost-ranges/usa",
-    label: "Dyson repair cost ranges after warranty",
+    label: "Dyson repair costs after warranty",
   },
   {
     href: "/dyson/repair-options/usa",
-    label: "Dyson repair options after warranty",
+    label: "Dyson after-warranty service options",
   },
   {
     href: "/dyson/replace-vs-repair/usa",
-    label: "Dyson replace vs repair framework",
+    label: "Repair or replace a Dyson after warranty",
   },
 ];
 
@@ -594,7 +594,7 @@ export function DysonSymptomPage({ page }: { page: SymptomPage }) {
           This page is only a symptom-level starting point. If the issue is
           still about coverage, start with{" "}
           <Link href="/dyson/warranty-expired/usa">
-            Dyson warranty expired
+            Dyson warranty claim after expiration
           </Link>
           . If it has already become a paid repair question, compare{" "}
           <Link href="/dyson/cost-ranges/usa">

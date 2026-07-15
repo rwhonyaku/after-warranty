@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...((brand === "dyson" || brand === "shark")
       ? [
           ...(brand === "dyson" ? [`/${brand}/out-of-warranty`] : []),
+          ...(brand === "dyson" ? [`/${brand}/warranty/uk`] : []),
           ...(brand === "dyson"
             ? dysonSymptomPages.map((page) => `/${brand}/${page}/usa`)
             : []),

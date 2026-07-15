@@ -59,8 +59,11 @@ export default function DysonHubPage() {
           <Link href="/dyson/warranty-expired/usa">
             How long is Dyson warranty? USA warranty and claims
           </Link>
+          <Link href="/dyson/warranty/uk">
+            Dyson warranty UK: how long it lasts
+          </Link>
           <Link href="/dyson/warranty-expired/uk">
-            Dyson warranty UK: length, claims, and expiration
+            What happens after Dyson warranty expires in the UK
           </Link>
           <Link href="/dyson/common-problems/usa">
             Dyson common problems after warranty
@@ -131,8 +134,11 @@ export default function DysonHubPage() {
             <Link href="/dyson/warranty-expired/usa">
               How long is Dyson warranty? USA warranty and claims
             </Link>
+            <Link href="/dyson/warranty/uk">
+              Dyson warranty UK: how long it lasts
+            </Link>
             <Link href="/dyson/warranty-expired/uk">
-              Dyson warranty UK: length, claims, and expiration
+              What happens after Dyson warranty expires in the UK
             </Link>
             <Link href="/dyson/cost-ranges/usa">
               Dyson repair cost ranges after warranty
@@ -204,6 +210,11 @@ export default function DysonHubPage() {
               </div>
 
               <div className="topic-list">
+                {region.code === "uk" && (
+                  <Link href="/dyson/warranty/uk">
+                    Dyson warranty UK: how long it lasts
+                  </Link>
+                )}
                 {subPages.map((page) => (
                   <Link
                     key={`${region.code}-${page.slug}`}

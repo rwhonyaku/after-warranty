@@ -23,7 +23,7 @@ const warrantyFactsByRegion: Record<
   },
   uk: {
     shortTerm:
-      "Dyson UK warranty length is usually category-based: many cordless vacuums, hair care, lighting, and air-treatment products are commonly treated as 2-year guarantee products, while corded vacuums are commonly shown with longer coverage.",
+      "Dyson UK warranty length is usually category-based: many cordless vacuums, hair-care tools, and air-treatment products are commonly treated as 2-year guarantee products, while corded vacuums are commonly shown with longer coverage.",
     vacuumTerm:
       "For Dyson vacuum warranty UK searches, the key split is cordless versus corded. Cordless vacuums are commonly 2-year products; corded vacuums can be longer.",
     sourceLabel: "Dyson UK support",
