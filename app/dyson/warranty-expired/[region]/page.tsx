@@ -34,13 +34,13 @@ export async function generateMetadata({
 
   return {
     title: isUk
-      ? "Dyson Warranty UK: How Long It Lasts and What Happens After"
+      ? "Dyson Warranty UK: How Long It Lasts, Claims, and Expiry"
       : isUsa
         ? "Dyson Warranty USA: How Long It Lasts, Claims, and Repair After"
         : `Dyson Warranty in ${regionLabel}: Length, Claims, and What Happens After`,
     description:
       isUk
-        ? "Independent Dyson warranty UK guide: how long coverage usually lasts, whether Dyson has a lifetime warranty, claim basics, and repair after expiration."
+        ? "How long Dyson warranty or guarantee usually lasts in the UK, whether Dyson has lifetime coverage, claim basics, vacuum and hair dryer coverage, and what changes after expiry."
         : `Independent Dyson warranty guide for ${regionLabel}: warranty length, lifetime-warranty myths, claims, vacuum coverage, and repair after expiration.`,
     alternates: {
       canonical: `/dyson/warranty-expired/${region}`,
@@ -57,11 +57,11 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
   const facts = getDysonWarrantyFacts(region);
   const pageTitle =
     region === "uk"
-      ? "Dyson warranty UK: length, claims, and what happens after"
+      ? "Dyson warranty UK: guarantee length, claims, and after expiry"
       : `Dyson warranty: length, claims, and what happens after (${region.toUpperCase()})`;
   const pageDescription =
     region === "uk"
-      ? "Independent Dyson warranty UK guide covering warranty length, lifetime-warranty myths, claims, vacuum coverage, after-warranty service, and repair decisions."
+      ? "Independent Dyson warranty UK guide covering guarantee length, lifetime-warranty myths, claims, vacuum and hair dryer coverage, after-warranty service, and repair decisions."
       : `Independent Dyson warranty guide for ${region.toUpperCase()} covering warranty length, lifetime-warranty myths, claims, vacuum coverage, after-warranty service, and repair decisions.`;
 
   const coverageRows =
@@ -89,6 +89,36 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
   const coverageData = {
     headers: ["Product category", "Warranty length or handling to confirm", "Why it matters after expiry"],
     rows: coverageRows,
+  };
+  const ukQuickCategoryData = {
+    headers: ["Dyson UK product", "Warranty or guarantee answer", "What this means for the next step"],
+    rows: [
+      [
+        "Cordless vacuums",
+        "Commonly treated as 2-year guarantee products.",
+        "If the term has ended, battery, cleaner-head, and main-body problems usually become repair, parts, or replacement questions.",
+      ],
+      [
+        "Corded vacuums",
+        "Can have longer coverage than cordless vacuums.",
+        "A broad Dyson vacuum warranty search needs the exact corded-versus-cordless category before the answer is useful.",
+      ],
+      [
+        "Hair dryers and hair-care tools",
+        "Usually treated separately from vacuum cleaners.",
+        "Do not reuse the vacuum warranty answer for a Supersonic, Airwrap, or similar hair-care product.",
+      ],
+      [
+        "Air treatment products",
+        "Coverage is product-category specific.",
+        "Filter, sensor, airflow, and body issues can move into different support paths after expiry.",
+      ],
+      [
+        "Refurbished products, spares, and accessories",
+        "Often depend on sale condition or part type.",
+        "The model name alone is not enough; purchase condition and proof of purchase can change the claim path.",
+      ],
+    ],
   };
 
   const nuanceData = {
@@ -123,19 +153,25 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
         region={region}
       />
       <QuickAnswer
-        title="Dyson warranty: short answer"
+        title={region === "uk" ? "Dyson warranty UK: short answer" : "Dyson warranty: short answer"}
         bullets={[
+          ...(region === "uk"
+            ? [
+                "Dyson UK warranty and guarantee searches usually mean the same practical question: how long coverage lasts for the exact product category.",
+              ]
+            : []),
           facts.shortTerm,
           "Dyson does not have a lifetime warranty; broad lifetime-warranty searches usually confuse product life, parts availability, and limited warranty coverage.",
           "Once the stated warranty or guarantee has expired, the discussion often shifts to paid parts, paid service, repair cost, or whether replacement makes more sense.",
         ]}
       >
         <p>
-          If you are searching for Dyson warranty, Dyson warranty UK, or Dyson
-          warranty claim, start with the exact product category. A cordless
-          vacuum, corded vacuum, hair-care tool, purifier, accessory, and
-          refurbished machine should not be assumed to have the same warranty
-          term. If coverage is already expired, compare{" "}
+          If you are searching for Dyson warranty, Dyson guarantee, Dyson
+          warranty UK, or Dyson warranty claim, start with the exact product
+          category. A cordless vacuum, corded vacuum, hair-care tool, purifier,
+          accessory, spare, and refurbished machine should not be assumed to
+          have the same warranty or guarantee term. If coverage is already
+          expired, compare{" "}
           <Link href={`/dyson/repair-options/${region}`}>
             after-warranty service options
           </Link>, <Link href={`/dyson/cost-ranges/${region}`}>repair cost context</Link>, and{" "}
@@ -145,18 +181,26 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
         </p>
       </QuickAnswer>
 
+      {region === "uk" && (
+        <>
+          <h3>Dyson UK warranty length by product type</h3>
+          <PolicyTable
+            headers={ukQuickCategoryData.headers}
+            rows={ukQuickCategoryData.rows}
+          />
+        </>
+      )}
+
       <DysonWarrantyFaq region={region} />
 
       {region === "uk" && (
         <section className="editorial-note">
-          <strong>Looking for warranty length first?</strong>
+          <strong>Warranty or guarantee?</strong>
           <p>
-            This page focuses on what changes after coverage ends. For the
-            broader UK warranty question, start with{" "}
-            <Link href="/dyson/warranty/uk">
-              how long Dyson warranty lasts in the UK
-            </Link>
-            , then come back here if the guarantee period has already passed.
+            UK searchers often use both words. In practice, the useful first
+            answer is the same: confirm the exact Dyson product category,
+            purchase date, and sale condition, then separate an in-term claim
+            from an after-expiry repair or parts decision.
           </p>
         </section>
       )}
