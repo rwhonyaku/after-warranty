@@ -3,12 +3,13 @@ import { DysonStructuredData } from "../../components/DysonStructuredData";
 import { DysonSymptomLinks } from "../../components/DysonSymptomPage";
 import { DysonWarrantyFaq } from "../../components/DysonWarrantyFaq";
 import { ManufacturerPage } from "../../components/ManufacturerPage";
+import { PolicyTable } from "../../components/PolicyTable";
 import { Sources } from "../../components/Sources";
 
 export const metadata = {
-  title: "Dyson Warranty: How Long It Lasts, Claims, and After-Warranty Repair",
+  title: "Dyson Warranty: Lifetime Coverage, Length, Claims, and Repair",
   description:
-    "Independent guide to Dyson warranty length, lifetime-warranty myths, vacuum coverage, warranty claims, and what repair or service looks like after expiration.",
+    "Does Dyson have a lifetime warranty? Independent guide to Dyson warranty length, vacuum coverage, claims, UK guarantee wording, and repair after expiration.",
   alternates: {
     canonical: "/dyson",
   },
@@ -30,40 +31,64 @@ const subPages = [
   { name: "Parts and support", slug: "parts-support" },
 ];
 
+const warrantyAnswerRows = {
+  headers: ["Dyson warranty question", "Fast answer", "Best next page"],
+  rows: [
+    [
+      "Does Dyson have a lifetime warranty?",
+      "No. Dyson uses limited warranty or guarantee terms; expected product life is not the same as lifetime coverage.",
+      "Use the UK warranty/guarantee page if you are in the UK, or the USA warranty page if your claim is US-based.",
+    ],
+    [
+      "How long is Dyson warranty?",
+      "It depends on product category, region, and sale condition. Many cordless vacuums, hair-care tools, and air-treatment products are commonly 2-year products; corded vacuums can be longer.",
+      "Start with the exact product category before treating a broad Dyson warranty answer as final.",
+    ],
+    [
+      "Dyson warranty claim",
+      "A claim usually depends on product type, purchase date, proof of purchase, sale condition, and whether the issue looks like a covered defect rather than wear, damage, or maintenance.",
+      "If the term has ended, move to after-warranty repair options, repair costs, or replacement guidance.",
+    ],
+    [
+      "Dyson vacuum warranty",
+      "The important split is cordless versus corded. A Dyson vacuum warranty search is too broad unless you know which type and model you own.",
+      "Use the regional warranty page, then move to parts or repair if the fault is already outside coverage.",
+    ],
+  ],
+};
+
 export default function DysonHubPage() {
   return (
     <ManufacturerPage
-      title="Dyson warranty length, claims, and repair after expiration"
-      intro="Start here if you are trying to decode a broad Dyson warranty search: how long coverage usually lasts, why there is no lifetime warranty, what a warranty claim can cover, and what changes once repair becomes your cost."
+      title="Dyson warranty: lifetime coverage, length, claims, and repair"
+      intro="Start here for broad Dyson warranty searches: Dyson does not have a lifetime warranty, warranty length depends on product category and region, and an expired term usually turns the question into paid parts, service, repair cost, or replacement."
       region="Global"
       manufacturer="Dyson"
     >
       <DysonStructuredData
-        title="Dyson warranty length, claims, and repair after expiration"
-        description="Independent Dyson warranty guide covering warranty length, lifetime-warranty myths, claims, vacuum coverage, after-warranty service, and repair-versus-replacement next steps."
+        title="Dyson warranty: lifetime coverage, length, claims, and repair"
+        description="Independent Dyson warranty guide covering lifetime-warranty myths, warranty length, claims, vacuum coverage, UK guarantee wording, after-warranty service, and repair-versus-replacement next steps."
         path="/dyson"
         pageType="CollectionPage"
       />
       <section className="surface-card">
         <h3>Dyson warranty: the fast answer</h3>
         <p>
-          Dyson does not have a lifetime warranty. Most Dyson warranty answers
-          start with the product category: many cordless vacuums and hair-care
-          products are commonly treated as 2-year warranty products, while
-          corded vacuums can have longer coverage. After expiration, the
-          question usually changes from &quot;am I covered?&quot; to whether this is a
-          paid parts issue, an after-warranty service case, a repair-cost
-          problem, or a replacement decision.
+          Dyson does not have a lifetime warranty. Most Dyson warranty and
+          guarantee answers start with the product category: cordless vacuums,
+          corded vacuums, hair-care tools, air-treatment products, accessories,
+          and refurbished products should not be assumed to share the same
+          term. If the product is still inside its stated term, the next
+          question is whether the issue looks like a covered defect. If the
+          term has expired, the next question is paid parts, after-warranty
+          service, repair cost, or replacement.
         </p>
         <div className="topic-list" style={{ marginTop: "14px" }}>
+          <Link href="/dyson/warranty-expired/uk">
+            Dyson warranty UK and guarantee length
+          </Link>
           <Link href="/dyson/warranty-expired/usa">
             How long is Dyson warranty? USA warranty and claims
-          </Link>
-          <Link href="/dyson/warranty/uk">
-            Dyson warranty UK: how long it lasts
-          </Link>
-          <Link href="/dyson/warranty-expired/uk">
-            What happens after Dyson warranty expires in the UK
           </Link>
           <Link href="/dyson/common-problems/usa">
             Dyson common problems after warranty
@@ -79,6 +104,12 @@ export default function DysonHubPage() {
           </Link>
         </div>
       </section>
+
+      <h3>Quick answers for common Dyson warranty searches</h3>
+      <PolicyTable
+        headers={warrantyAnswerRows.headers}
+        rows={warrantyAnswerRows.rows}
+      />
 
       <DysonWarrantyFaq />
 
@@ -128,17 +159,14 @@ export default function DysonHubPage() {
         <article className="info-section">
           <h3>Start here if the main problem is coverage, cost, or service access</h3>
           <div className="topic-list">
+            <Link href="/dyson/warranty-expired/uk">
+              Dyson warranty UK: guarantee length, claims, and expiry
+            </Link>
             <Link href="/dyson/out-of-warranty">
               Dyson out of warranty: what changes now
             </Link>
             <Link href="/dyson/warranty-expired/usa">
               How long is Dyson warranty? USA warranty and claims
-            </Link>
-            <Link href="/dyson/warranty/uk">
-              Dyson warranty UK: how long it lasts
-            </Link>
-            <Link href="/dyson/warranty-expired/uk">
-              What happens after Dyson warranty expires in the UK
             </Link>
             <Link href="/dyson/cost-ranges/usa">
               Dyson repair cost ranges after warranty
@@ -211,11 +239,13 @@ export default function DysonHubPage() {
 
               <div className="topic-list">
                 {region.code === "uk" && (
-                  <Link href="/dyson/warranty/uk">
-                    Dyson warranty UK: how long it lasts
+                  <Link href="/dyson/warranty-expired/uk">
+                    Dyson warranty UK: guarantee length, claims, and expiry
                   </Link>
                 )}
-                {subPages.map((page) => (
+                {subPages
+                  .filter((page) => region.code !== "uk" || page.slug !== "warranty-expired")
+                  .map((page) => (
                   <Link
                     key={`${region.code}-${page.slug}`}
                     href={`/dyson/${page.slug}/${region.code}`}
