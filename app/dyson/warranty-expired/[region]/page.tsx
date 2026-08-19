@@ -34,13 +34,13 @@ export async function generateMetadata({
 
   return {
     title: isUk
-      ? "Dyson Warranty UK: How Long It Lasts, Claims, and Expiry"
+      ? "How Long Is Dyson Warranty? UK Lengths, Claims, and Expiry"
       : isUsa
         ? "Dyson Warranty USA: How Long It Lasts, Claims, and Repair After"
         : `Dyson Warranty in ${regionLabel}: Length, Claims, and What Happens After`,
     description:
       isUk
-        ? "How long Dyson warranty or guarantee usually lasts in the UK, whether Dyson has lifetime coverage, claim basics, vacuum and hair dryer coverage, and what changes after expiry."
+        ? "How long Dyson warranty or guarantee lasts by UK product type, including cordless and corded vacuums, hair dryers, claim basics, lifetime coverage, and expiry."
         : `Independent Dyson warranty guide for ${regionLabel}: warranty length, lifetime-warranty myths, claims, vacuum coverage, and repair after expiration.`,
     alternates: {
       canonical: `/dyson/warranty-expired/${region}`,
@@ -57,7 +57,7 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
   const facts = getDysonWarrantyFacts(region);
   const pageTitle =
     region === "uk"
-      ? "Dyson warranty UK: guarantee length, claims, and after expiry"
+      ? "How long is Dyson warranty? UK lengths, claims, and expiry"
       : `Dyson warranty: length, claims, and what happens after (${region.toUpperCase()})`;
   const pageDescription =
     region === "uk"
