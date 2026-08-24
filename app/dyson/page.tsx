@@ -84,8 +84,11 @@ export default function DysonHubPage() {
           service, repair cost, or replacement.
         </p>
         <div className="topic-list" style={{ marginTop: "14px" }}>
+          <Link href="/dyson/warranty/uk">
+            Dyson warranty UK: length, coverage, and claims
+          </Link>
           <Link href="/dyson/warranty-expired/uk">
-            Dyson warranty UK and guarantee length
+            Dyson warranty expired UK: repair and next steps
           </Link>
           <Link href="/dyson/warranty-expired/usa">
             How long is Dyson warranty? USA warranty and claims
@@ -159,8 +162,11 @@ export default function DysonHubPage() {
         <article className="info-section">
           <h3>Start here if the main problem is coverage, cost, or service access</h3>
           <div className="topic-list">
+            <Link href="/dyson/warranty/uk">
+              Dyson warranty UK: length, coverage, and claims
+            </Link>
             <Link href="/dyson/warranty-expired/uk">
-              Dyson warranty UK: guarantee length, claims, and expiry
+              Dyson warranty expired UK: repair and next steps
             </Link>
             <Link href="/dyson/out-of-warranty">
               Dyson out of warranty: what changes now
@@ -239,9 +245,14 @@ export default function DysonHubPage() {
 
               <div className="topic-list">
                 {region.code === "uk" && (
-                  <Link href="/dyson/warranty-expired/uk">
-                    Dyson warranty UK: guarantee length, claims, and expiry
-                  </Link>
+                  <>
+                    <Link href="/dyson/warranty/uk">
+                      Dyson warranty UK: length, coverage, and claims
+                    </Link>
+                    <Link href="/dyson/warranty-expired/uk">
+                      Dyson warranty expired UK: repair and next steps
+                    </Link>
+                  </>
                 )}
                 {subPages
                   .filter((page) => region.code !== "uk" || page.slug !== "warranty-expired")

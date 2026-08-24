@@ -12,9 +12,9 @@ import {
 import { Sources } from "../../../../components/Sources";
 
 export const metadata: Metadata = {
-  title: "Dyson Warranty UK: How Long It Lasts, Claims, and Coverage",
+  title: "Dyson Warranty UK: How Long It Lasts, Coverage & Claims",
   description:
-    "Independent Dyson warranty UK guide covering how long Dyson warranty usually lasts, lifetime-warranty myths, vacuum and hair dryer coverage, claims, and what happens after expiration.",
+    "Independent Dyson warranty UK guide to how long coverage lasts, what claims usually depend on, and how warranty differs for vacuums, Airwrap, and hair dryers.",
   alternates: {
     canonical: "/dyson/warranty/uk",
   },
@@ -34,8 +34,8 @@ const warrantyRows = {
       "Do not assume every Dyson vacuum has the same warranty just because the product is a vacuum.",
     ],
     [
-      "Dyson hair dryer warranty",
-      "Hair-care tools are usually treated separately from vacuum cleaners, so the vacuum warranty answer should not be reused for a Supersonic or Airwrap-style product.",
+      "Dyson Airwrap and hair dryer warranty",
+      "Hair-care tools are usually treated separately from vacuum cleaners, so the vacuum warranty answer should not be reused for an Airwrap, Supersonic, or similar product.",
       "Check the official Dyson UK support path for the exact product and proof-of-purchase requirement.",
     ],
     [
@@ -70,15 +70,15 @@ const claimRows = {
 export default function DysonWarrantyUkPage() {
   return (
     <ManufacturerPage
-      title="Dyson warranty UK: how long it lasts and what it covers"
-      intro="A focused UK guide for broad Dyson warranty searches: how long coverage usually lasts, why there is no lifetime warranty, what a claim depends on, and where to go when the warranty answer is no longer enough."
+      title="Dyson warranty UK: how long it lasts, coverage, and claims"
+      intro="A focused UK guide for checking Dyson warranty length, coverage, and claim basics before the issue becomes an out-of-warranty repair question."
       region="uk"
       manufacturer="Dyson"
       extraNavItems={[{ name: "Warranty UK", slug: "warranty" }, { name: "Parts", slug: "parts-support" }]}
     >
       <DysonStructuredData
-        title="Dyson warranty UK: how long it lasts and what it covers"
-        description="Independent Dyson warranty UK guide covering warranty length, lifetime-warranty myths, vacuum and hair dryer coverage, claims, expiration, and after-warranty repair decisions."
+        title="Dyson warranty UK: how long it lasts, coverage, and claims"
+        description="Independent Dyson warranty UK guide covering warranty length, lifetime-warranty myths, vacuum, Airwrap, and hair dryer coverage, claim basics, and expiration context."
         path="/dyson/warranty/uk"
         region="uk"
       />
@@ -92,9 +92,13 @@ export default function DysonWarrantyUkPage() {
         ]}
       >
         <p>
-          The most useful first check is not just the brand name. It is the
-          exact product category, model, purchase date, and sale condition. If
-          your term has already ended, the next question is usually{" "}
+          Dyson warranty length in the UK depends on the exact product category,
+          model, purchase date, and sale condition. Dyson does not offer a
+          lifetime warranty; coverage is limited and product-specific. If you
+          are checking a vacuum, Airwrap, hair dryer, purifier, accessory, or
+          refurbished product, confirm the exact category before starting a
+          claim through Dyson UK support. If your term has already ended, the
+          next question is usually{" "}
           <Link href="/dyson/warranty-expired/uk">
             what happens after Dyson warranty expiration
           </Link>

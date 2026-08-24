@@ -34,13 +34,13 @@ export async function generateMetadata({
 
   return {
     title: isUk
-      ? "How Long Is Dyson Warranty? UK Lengths, Claims, and Expiry"
+      ? "Dyson Warranty Expired UK: Length, Claims, and Next Steps"
       : isUsa
         ? "Dyson Warranty USA: How Long It Lasts, Claims, and Repair After"
         : `Dyson Warranty in ${regionLabel}: Length, Claims, and What Happens After`,
     description:
       isUk
-        ? "How long Dyson warranty or guarantee lasts by UK product type, including cordless and corded vacuums, hair dryers, claim basics, lifetime coverage, and expiry."
+        ? "If your Dyson warranty has expired in the UK, compare warranty length context, claim limits, paid service, repair costs, parts, and replacement next steps."
         : `Independent Dyson warranty guide for ${regionLabel}: warranty length, lifetime-warranty myths, claims, vacuum coverage, and repair after expiration.`,
     alternates: {
       canonical: `/dyson/warranty-expired/${region}`,
@@ -57,11 +57,11 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
   const facts = getDysonWarrantyFacts(region);
   const pageTitle =
     region === "uk"
-      ? "How long is Dyson warranty? UK lengths, claims, and expiry"
+      ? "Dyson warranty expired UK: length, claims, and next steps"
       : `Dyson warranty: length, claims, and what happens after (${region.toUpperCase()})`;
   const pageDescription =
     region === "uk"
-      ? "Independent Dyson warranty UK guide covering guarantee length, lifetime-warranty myths, claims, vacuum and hair dryer coverage, after-warranty service, and repair decisions."
+      ? "Independent Dyson expired-warranty UK guide covering warranty length context, claim limits, paid service, repair costs, parts, and replacement decisions."
       : `Independent Dyson warranty guide for ${region.toUpperCase()} covering warranty length, lifetime-warranty myths, claims, vacuum coverage, after-warranty service, and repair decisions.`;
 
   const coverageRows =
@@ -153,7 +153,7 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
         region={region}
       />
       <QuickAnswer
-        title={region === "uk" ? "Dyson warranty UK: short answer" : "Dyson warranty: short answer"}
+        title={region === "uk" ? "Dyson warranty expired UK: short answer" : "Dyson warranty: short answer"}
         bullets={[
           ...(region === "uk"
             ? [
@@ -178,6 +178,16 @@ export default function DysonExpiredPage({ params }: { params: Promise<{ region:
           <Link href={`/dyson/replace-vs-repair/${region}`}>
             whether repair is still worth it
           </Link>.
+          {region === "uk" && (
+            <>
+              {" "}If your Dyson may still be under warranty, or you are mainly
+              checking how long coverage lasts, use the{" "}
+              <Link href="/dyson/warranty/uk">
+                UK Dyson warranty guide
+              </Link>{" "}
+              first.
+            </>
+          )}
         </p>
       </QuickAnswer>
 
