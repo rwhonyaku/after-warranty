@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { DysonStructuredData } from "../../../../components/DysonStructuredData";
 import { ManufacturerPage } from "../../../../components/ManufacturerPage";
 import { PolicyTable } from "../../../../components/PolicyTable";
 import {
@@ -43,6 +44,8 @@ export default function DysonPartsSupportPage({ params }: { params: Promise<{ re
   if (!allowedRegions.includes(region)) {
     notFound();
   }
+  const pageTitle = `Dyson parts and support options (${region.toUpperCase()})`;
+  const pageDescription = `A Dyson spare-parts and support guide for ${region.toUpperCase()}, covering when a problem still looks like a parts lookup, when it becomes a support case, and when it turns into a repair decision.`;
 
   const supportPathData = {
     headers: ["Starting point", "What usually happens next", "What changes the decision"],
@@ -66,12 +69,18 @@ export default function DysonPartsSupportPage({ params }: { params: Promise<{ re
 
   return (
     <ManufacturerPage
-      title={`Dyson parts and support options (${region.toUpperCase()})`}
+      title={pageTitle}
       intro="A practical guide to the point where a Dyson problem stops being a simple warranty question and turns into parts lookup, support handling, or a bigger repair decision."
       region={region}
       manufacturer="Dyson"
       extraNavItems={[{ name: "Parts", slug: "parts-support" }]}
     >
+      <DysonStructuredData
+        title={pageTitle}
+        description={pageDescription}
+        path={`/dyson/parts-support/${region}`}
+        region={region}
+      />
       <QuickAnswer
         title="Short answer"
         bullets={[

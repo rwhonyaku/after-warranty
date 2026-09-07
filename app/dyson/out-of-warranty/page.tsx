@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DysonStructuredData } from "../../../components/DysonStructuredData";
 import { ManufacturerPage } from "../../../components/ManufacturerPage";
 import {
   ActionChecklist,
@@ -110,6 +111,11 @@ export default function DysonOutOfWarrantyPage() {
       region="Global"
       manufacturer="Dyson"
     >
+      <DysonStructuredData
+        title="Dyson out of warranty: what changes now"
+        description="A direct Dyson out-of-warranty guide covering what actually changes once coverage ends, when repair still makes sense, when replacement starts entering the decision, and where to go next."
+        path="/dyson/out-of-warranty"
+      />
       <QuickAnswer
         title="Short answer"
         bullets={[

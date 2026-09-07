@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DysonStructuredData } from "./DysonStructuredData";
 import { ManufacturerPage } from "./ManufacturerPage";
 import { PolicyTable } from "./PolicyTable";
 import {
@@ -550,6 +551,12 @@ export function DysonSymptomPage({ page }: { page: SymptomPage }) {
       manufacturer="Dyson"
       extraNavItems={[{ name: "Parts", slug: "parts-support" }]}
     >
+      <DysonStructuredData
+        title={page.title}
+        description={page.metadataDescription}
+        path={`/dyson/${page.slug}/usa`}
+        region="usa"
+      />
       <QuickAnswer title="Short answer" bullets={page.shortAnswer.bullets}>
         <p>{page.shortAnswer.body}</p>
       </QuickAnswer>

@@ -148,7 +148,7 @@ export default function DysonCostRangesPage({ params }: { params: Promise<{ regi
           larger assembly or full service process, while an independent repair
           may be trying to fix a narrower fault. Those are not directly
           comparable approaches. See{" "}
-          <Link href="/dyson/repair-options/usa">
+          <Link href={`/dyson/repair-options/${region}`}>
             how different service paths affect total cost
           </Link>
           .
