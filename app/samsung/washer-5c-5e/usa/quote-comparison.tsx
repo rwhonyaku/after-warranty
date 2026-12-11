@@ -3,28 +3,53 @@
 import { useState } from "react";
 import styles from "./quote-comparison.module.css";
 
+const yearsFormat = new Intl.NumberFormat("en-US", {
+  style: "unit",
+  unit: "year",
+  unitDisplay: "long",
+  maximumFractionDigits: 2,
+});
+
 export function QuoteComparison() {
-  const [comparison, setComparison] = useState("");
+  const [breakEvenYears, setBreakEvenYears] = useState<number | null>(null);
 
   return (
     <section className="info-section">
-      <h2>Compare your repair quote</h2>
+      <h2>How long does the repair need to last?</h2>
       <form onSubmit={(event) => {
         event.preventDefault();
         const amounts = new FormData(event.currentTarget);
         const repair = Number(amounts.get("repair"));
         const replacement = Number(amounts.get("replacement"));
-        const percent = repair / replacement * 100;
-        if (repair < 0 || replacement <= 0 || !Number.isFinite(percent)) return;
-        setComparison(`The repair quote is ${new Intl.NumberFormat("en-US", {
-          maximumFractionDigits: 1,
-        }).format(percent)}% of the installed replacement cost.`);
-      }} onInput={() => setComparison("")}>
-        <p><label>Full repair quote (USD) <input className={styles.input} name="repair" type="number" min="0" step="0.01" required /></label></p>
+        const replacementYears = Number(amounts.get("replacementYears"));
+        const years = (repair / replacement) * replacementYears;
+        if (!event.currentTarget.checkValidity() || years <= 0 || !Number.isFinite(years)) return;
+        setBreakEvenYears(years);
+        void fetch("/api/washer-quote-completed", {
+          method: "POST",
+          keepalive: true,
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+        }).catch(() => {});
+      }} onInput={() => setBreakEvenYears(null)}>
+        <p><label>Full repair quote (USD) <input className={styles.input} name="repair" type="number" min="0.01" step="0.01" required /></label></p>
         <p><label>Replacement including delivery and installation (USD) <input className={styles.input} name="replacement" type="number" min="0.01" step="0.01" required /></label></p>
-        <button className={styles.button} type="submit">Compare costs</button>
+        <p><label>Your estimate of replacement lifespan (years) <input className={styles.input} name="replacementYears" type="number" min="0.5" step="0.5" required /></label></p>
+        <button className={styles.button} type="submit">Find break-even lifespan</button>
       </form>
-      <p role="status">{comparison}</p>
+      <div role="status">
+        {breakEvenYears !== null && (
+          <p>
+            The repair needs to give you <strong>{breakEvenYears < 0.01
+              ? "less than 0.01 years"
+              : `about ${yearsFormat.format(breakEvenYears)}`}</strong> of
+            extra use to match the replacement cost per year. Ask the technician
+            whether that is realistic given the confirmed fault and the
+            condition of the rest of the washer.
+          </p>
+        )}
+      </div>
+      <p>This compares upfront cost per year. Future repairs and running costs are excluded.</p>
     </section>
   );
 }
