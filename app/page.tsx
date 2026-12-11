@@ -98,6 +98,7 @@ export default function HomePage() {
         <h2>Find your problem</h2>
         <div className="topic-list">
           <Link href="/samsung/washer-5c-5e/usa">Samsung washer won’t drain (5C or 5E)</Link>
+          <Link href="/samsung/washer-4c-4e/usa">Samsung washer won’t fill (4C or 4E)</Link>
           <Link href="/lg/washer-oe/usa">LG front-load washer won’t drain (OE)</Link>
           <Link href="/dyson/battery-not-holding-charge/usa">Dyson battery won’t hold a charge</Link>
           <Link href="/dyson/keeps-pulsing/usa">Dyson vacuum keeps pulsing</Link>
