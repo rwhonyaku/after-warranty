@@ -1,5 +1,5 @@
-export function POST(request: Request) {
-  if (request.headers.get("sec-fetch-site") !== "same-origin" || request.body !== null) {
+export async function POST(request: Request) {
+  if (request.headers.get("sec-fetch-site") !== "same-origin" || (await request.text()) !== "") {
     return new Response(null, { status: 403 });
   }
 
