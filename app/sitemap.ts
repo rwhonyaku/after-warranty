@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/disclaimer",
     "/how-this-site-works",
     "/privacy",
+    "/samsung/washer-5c-5e/usa",
   ];
 
   const dynamicUrls = brands.flatMap((brand) => [

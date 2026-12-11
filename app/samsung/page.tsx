@@ -26,6 +26,11 @@ export default function SamsungHubPage() {
       manufacturer="Samsung"
     >
       <section className="section-stack">
+        <div className="topic-list">
+          <Link href="/samsung/washer-5c-5e/usa">
+            Samsung washer 5C or 5E: drain checks and repair quote comparison (USA)
+          </Link>
+        </div>
         <div className="section-heading">
           <div className="eyebrow">Regional entry points</div>
           <h2>Choose a region, then jump to the question you need answered.</h2>
