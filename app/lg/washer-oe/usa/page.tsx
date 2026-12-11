@@ -51,7 +51,7 @@ export default function LgWasherOePage() {
           {" "}<Link href="/lg/replace-vs-repair/usa">compare repair and replacement tradeoffs</Link>.
         </p>
       </section>
-      <WasherQuoteComparison />
+      <WasherQuoteComparison guide="lg-oe" />
       <Sources items={[
         { label: "LG USA front-load washer OE guidance", href: lgSupport },
         { label: "LG WM8900HBA owner’s manual (model example)", href: "https://media.us.lg.com/m/5d59f3a38d45344c/original/WM8900HBA-Owners-Manual-Fnl-eng.pdf#page=43" },

@@ -41,7 +41,7 @@ export default function SamsungWasherDrainPage() {
           whether the diagnostic fee is deducted if you approve the work.
         </p>
       </section>
-      <WasherQuoteComparison />
+      <WasherQuoteComparison guide="samsung-5c-5e" />
       <section className="info-section">
         <h2>What changes the decision?</h2>
         <p>

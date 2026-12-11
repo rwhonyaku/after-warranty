@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { WasherGuideId } from "../lib/washer-guides";
 import styles from "./WasherQuoteComparison.module.css";
 
 const yearsFormat = new Intl.NumberFormat("en-US", {
@@ -10,12 +11,18 @@ const yearsFormat = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
-export function WasherQuoteComparison() {
+export function WasherQuoteComparison({ guide }: { guide: WasherGuideId }) {
   const [breakEvenYears, setBreakEvenYears] = useState<number | null>(null);
 
   return (
     <section id="repair-quote" className="info-section">
       <h2>How long does the repair need to last?</h2>
+      <p>
+        Divide the repair quote by the installed replacement cost, then multiply
+        by the years you expect the replacement to last. For example, a $250
+        repair against an $800 replacement expected to last eight years needs
+        to buy 2.5 more years of use to match the upfront cost per year.
+      </p>
       <form onSubmit={(event) => {
         event.preventDefault();
         const amounts = new FormData(event.currentTarget);
@@ -27,6 +34,7 @@ export function WasherQuoteComparison() {
         setBreakEvenYears(years);
         void fetch("/api/washer-quote-completed", {
           method: "POST",
+          headers: { "X-Washer-Guide": guide },
           keepalive: true,
           credentials: "omit",
           referrerPolicy: "no-referrer",

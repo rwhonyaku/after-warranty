@@ -55,7 +55,7 @@ export default function SamsungWasherFillPage() {
           {" "}<Link href="/samsung/replace-vs-repair/usa">compare repair and replacement tradeoffs</Link>.
         </p>
       </section>
-      <WasherQuoteComparison />
+      <WasherQuoteComparison guide="samsung-4c-4e" />
       <Sources items={[
         { label: "Samsung US washer error codes", href: "https://www.samsung.com/us/support/troubleshoot/TSG10000997/" },
         { label: "Samsung US washer water-fill guidance", href: "https://www.samsung.com/us/support/troubleshoot/TSG10007295/" },
