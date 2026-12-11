@@ -66,9 +66,9 @@ const brandCoverage = [
 ];
 
 export const metadata = {
-  title: "After-Warranty.com | Independent out-of-warranty consumer reference",
+  title: "After-Warranty.com | Appliance Problems and Repair Decisions",
   description:
-    "Independent guidance on repair options, cost ranges, and brand-specific support pathways after warranty expiration.",
+    "Find guidance for washer error codes and vacuum problems, compare repair and replacement, and check warranty and service options by brand.",
   alternates: {
     canonical: "/",
   },
@@ -78,57 +78,38 @@ export default function HomePage() {
   return (
     <>
       <section className="page-hero">
-        <div className="eyebrow">After-warranty guidance</div>
-        <h1>Help for the questions that start after coverage ends.</h1>
+        <h1>Appliance stopped working? Find your next step.</h1>
         <p className="lede">
-          After-Warranty.com explains what usually matters once a manufacturer
-          warranty expires: what support options still exist, what repair costs
-          can look like, and when replacement may make more sense than repair.
+          Start with the error code or symptom. Find out what you can check,
+          when to call for service, and whether a repair is worth paying for.
         </p>
 
         <div className="hero-actions">
-          <Link href="/dyson" className="button-link">
-            Start with Dyson
+          <Link href="#find-your-problem" className="button-link">
+            Find your problem
           </Link>
-          <Link href="/how-this-site-works" className="button-link--secondary">
-            How this site works
+          <Link href="#browse-by-brand" className="button-link--secondary">
+            Browse warranty and support
           </Link>
         </div>
       </section>
 
-      <section className="grid-3">
-        <article className="surface-card">
-          <h3>Understand your options</h3>
-          <p>
-            See the difference between official support, independent repair, and
-            replacement decisions without digging through policy language first.
-          </p>
-        </article>
-
-        <article className="surface-card">
-          <h3>Get cost context</h3>
-          <p>
-            Review realistic cost ranges and the factors that tend to change the
-            economics of a repair.
-          </p>
-        </article>
-
-        <article className="surface-card">
-          <h3>Move quickly</h3>
-          <p>
-            Use brand hubs and topic pages built around common post-purchase
-            questions, not generic marketing content.
-          </p>
-        </article>
+      <section id="find-your-problem" className="info-section">
+        <h2>Find your problem</h2>
+        <div className="topic-list">
+          <Link href="/samsung/washer-5c-5e/usa">Samsung washer won’t drain (5C or 5E)</Link>
+          <Link href="/dyson/battery-not-holding-charge/usa">Dyson battery won’t hold a charge</Link>
+          <Link href="/dyson/keeps-pulsing/usa">Dyson vacuum keeps pulsing</Link>
+          <Link href="/dyson/wont-turn-on/usa">Dyson vacuum won’t turn on</Link>
+        </div>
       </section>
 
-      <section className="section-stack">
+      <section id="browse-by-brand" className="section-stack">
         <div className="section-heading">
           <div className="eyebrow">Current brand coverage</div>
           <h2>Browse by brand</h2>
           <p>
-            Each section is organized around the questions people usually have
-            after warranty coverage ends.
+            Find warranty information, service options, and repair guidance for your brand.
           </p>
         </div>
 
@@ -145,35 +126,6 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section className="grid-2">
-        <article className="info-section">
-          <h3>What you will find here</h3>
-          <ul>
-            <li>Warranty and support context after coverage expires.</li>
-            <li>Repair options and service-path comparisons.</li>
-            <li>Cost ranges and replace-versus-repair guidance.</li>
-          </ul>
-        </article>
-
-        <article className="info-section">
-          <h3>What you will not find here</h3>
-          <ul>
-            <li>Repair instructions or diagnostics.</li>
-            <li>Binding price quotes or service promises.</li>
-            <li>Manufacturer affiliation or product recommendations.</li>
-          </ul>
-        </article>
-      </section>
-
-      <section className="meta-note">
-        <strong>Looking for the live section right now?</strong>
-        <p>
-          Go straight to <Link href="/dyson">Dyson</Link>, or read{" "}
-          <Link href="/how-this-site-works">how this site works</Link> for more
-          on scope, sourcing, and limitations.
-        </p>
       </section>
 
       <AdSlot />

@@ -14,7 +14,7 @@ export function QuoteComparison() {
   const [breakEvenYears, setBreakEvenYears] = useState<number | null>(null);
 
   return (
-    <section className="info-section">
+    <section id="repair-quote" className="info-section">
       <h2>How long does the repair need to last?</h2>
       <form onSubmit={(event) => {
         event.preventDefault();

@@ -37,10 +37,10 @@ export const dysonSymptomPages: Record<string, SymptomPage> = {
     metadataDescription:
       "A practical Dyson battery guide for post-warranty owners, focused on when the issue looks like a battery swap and when it may point to a larger repair decision.",
     intro:
-      "A Dyson battery problem after warranty usually starts as a parts question, but it does not always stay there. The real split is whether the machine only needs a battery-related fix or whether the charging, runtime, or main-body behavior points to a bigger repair.",
+      "If your Dyson charges normally and only the runtime has dropped, a replacement battery may be worth pricing. If it will not charge, cuts out, or has several problems, confirm the fault before buying a battery.",
     shortAnswer: {
       body:
-        "Most people searching for a Dyson battery not holding charge are trying to work out whether the machine is simply aging or whether the repair is about to become larger than a battery. After warranty, that matters because a contained battery replacement is a very different decision from a machine that still cuts out, fails to charge, or behaves strangely after the obvious part has been ruled out.",
+        "Short runtime after a full charge is a reason to investigate the battery, especially if the vacuum otherwise works normally. Failure to charge can also involve the charger, dock, or machine. A new battery is a poor first purchase if you have not narrowed down which part is at fault.",
       bullets: [
         "A weak or short-running battery can still be a contained replacement-part issue.",
         "Charging problems, sudden cut-outs, or repeated failures after a battery change point to a larger repair question.",
@@ -559,6 +559,13 @@ export function DysonSymptomPage({ page }: { page: SymptomPage }) {
       />
       <QuickAnswer title="Short answer" bullets={page.shortAnswer.bullets}>
         <p>{page.shortAnswer.body}</p>
+        {page.slug === "battery-not-holding-charge" && (
+          <ul>
+            <li>Battery confirmed? <Link href="/dyson/parts-support/usa">Find parts by model</Link>.</li>
+            <li>Fault still unclear? <Link href="/dyson/repair-options/usa">Compare service options</Link>.</li>
+            <li>Several faults or a high quote? <Link href="/dyson/replace-vs-repair/usa">Decide whether to repair or replace</Link>.</li>
+          </ul>
+        )}
       </QuickAnswer>
 
       <h3>What this symptom usually means</h3>

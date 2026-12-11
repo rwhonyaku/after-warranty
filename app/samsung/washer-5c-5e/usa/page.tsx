@@ -21,7 +21,11 @@ export default function SamsungWasherDrainPage() {
       region="usa"
       manufacturer="Samsung"
     >
-      <section className="info-section">
+      <nav className="topic-list" aria-label="Skip to your next step">
+        <a href="#drain-checks">Still checking the fault?</a>
+        <a href="#repair-quote">Already have a repair quote?</a>
+      </nav>
+      <section id="drain-checks" className="info-section">
         <h2>Check the drain path first</h2>
         <p>
           With the washer off, look for a kink in the visible drain hose if you
