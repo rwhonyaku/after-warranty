@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ManufacturerPage } from "../../../../components/ManufacturerPage";
 import { Sources } from "../../../../components/Sources";
-import { QuoteComparison } from "./quote-comparison";
+import { WasherQuoteComparison } from "../../../../components/WasherQuoteComparison";
 
 const title = "Samsung Washer 5C or 5E Error: Drain Checks and Repair Costs";
 const description = "Find out what Samsung washer codes 5C and 5E mean, when to request service, and how your repair quote compares with a replacement.";
@@ -41,7 +41,7 @@ export default function SamsungWasherDrainPage() {
           whether the diagnostic fee is deducted if you approve the work.
         </p>
       </section>
-      <QuoteComparison />
+      <WasherQuoteComparison />
       <section className="info-section">
         <h2>What changes the decision?</h2>
         <p>

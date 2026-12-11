@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./quote-comparison.module.css";
+import styles from "./WasherQuoteComparison.module.css";
 
 const yearsFormat = new Intl.NumberFormat("en-US", {
   style: "unit",
@@ -10,7 +10,7 @@ const yearsFormat = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
 });
 
-export function QuoteComparison() {
+export function WasherQuoteComparison() {
   const [breakEvenYears, setBreakEvenYears] = useState<number | null>(null);
 
   return (
