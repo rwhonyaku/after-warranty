@@ -22,6 +22,13 @@ Open http://localhost:3000. Run `npm run lint` and `npm run build` before releas
 
 ## Production and ownership handoff
 
+Washer calculator completions are retained in the private Vercel Blob store
+`after-warranty-washer-counts`. To print weekly CSV totals by guide, run
+`node scripts/washer-weekly-counts.mjs` with the store's
+`BLOB_READ_WRITE_TOKEN` in the environment. Weeks start Monday UTC. Only
+weeks with recorded activity appear, and counts represent successful
+submissions rather than unique visitors. Keep the store credential private.
+
 The site is deployed to Vercel at https://after-warranty.com. The repository's production branch is `master`.
 
 For a transfer, confirm buyer access to the GitHub repository, Vercel project, domain registrar and DNS, and Google Search Console property. Inventory production environment settings and connected services in their respective dashboards. After transfer, confirm a successful deployment, the custom domain and HTTPS, and access to search performance history.
