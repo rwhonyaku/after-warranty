@@ -16,7 +16,7 @@ export default function MieleHubPage() {
     <ManufacturerPage
       title="Miele — Out-of-Warranty Overview"
       intro="This section summarizes typical options and trade-offs after Miele warranty coverage ends. Please select your region to continue."
-      region="usa" // Placeholder region for the hub page
+      region="Global"
       manufacturer="Miele"
     >
       <h3>Select Your Region</h3>

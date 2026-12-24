@@ -546,6 +546,7 @@ export function DysonSymptomPage({ page }: { page: SymptomPage }) {
   return (
     <ManufacturerPage
       title={page.title}
+      compactHeader
       intro={page.intro}
       region="usa"
       manufacturer="Dyson"

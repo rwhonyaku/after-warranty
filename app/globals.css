@@ -399,6 +399,28 @@ li + li {
   margin-bottom: 0;
 }
 
+.page-shell:has(> .utility-heading) .info-section h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.overview-heading h1,
+h1.overview-heading {
+  max-width: 26ch;
+  font-size: 2.5rem;
+  line-height: 1.12;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .overview-heading h1,
+  h1.overview-heading {
+    font-size: 2rem;
+  }
+}
+
 .faq-answer-grid {
   display: grid;
   gap: 18px;

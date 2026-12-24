@@ -10,6 +10,7 @@ interface ManufacturerPageProps {
   intro: string;
   region: string;
   manufacturer: string;
+  compactHeader?: boolean;
   extraNavItems?: Array<{
     name: string;
     slug: string;
@@ -22,6 +23,7 @@ export function ManufacturerPage({
   intro,
   region,
   manufacturer,
+  compactHeader = false,
   extraNavItems = [],
 }: ManufacturerPageProps) {
   const pathname = usePathname();
@@ -40,7 +42,7 @@ export function ManufacturerPage({
 
   return (
     <article className="brand-shell">
-      <header className="page-hero">
+      <header className={compactHeader || isHub ? "section-heading overview-heading" : "page-hero"}>
         <div className="hero-kicker">
           <span>{manufacturer} reference</span>
           <span className="hero-kicker__dot" />
@@ -50,7 +52,7 @@ export function ManufacturerPage({
         <h1>{title}</h1>
         <p className="lede">{intro}</p>
 
-        <div className="summary-strip">
+        {!compactHeader && !isHub && <div className="summary-strip">
           <div>
             <strong>Independent</strong>
             <span>Built to explain post-warranty questions without copying manufacturer language.</span>
@@ -63,7 +65,7 @@ export function ManufacturerPage({
             <strong>Decision-oriented</strong>
             <span>Focuses on the distinctions that change cost, support path, or replacement pressure.</span>
           </div>
-        </div>
+        </div>}
 
         {!isHub && (
           <nav className="subnav" aria-label={`${manufacturer} page sections`}>

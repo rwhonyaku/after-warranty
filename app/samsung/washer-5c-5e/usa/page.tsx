@@ -19,6 +19,7 @@ export default function SamsungWasherDrainPage() {
       title="Samsung washer 5C or 5E: what to check before paying for repair"
       intro="On Samsung washers that use these codes, 5C and 5E mean water is draining too slowly or not at all. The code alone does not identify a failed part."
       region="usa"
+      compactHeader
       manufacturer="Samsung"
     >
       <nav className="topic-list" aria-label="Skip to your next step">

@@ -18,7 +18,7 @@ export default function WhirlpoolHub() {
 
   return (
     <div className="brand-hub">
-      <h2>Whirlpool Out-of-Warranty Reference</h2>
+      <h1 className="overview-heading">Whirlpool Out-of-Warranty Reference</h1>
       <p>Select your region to view specific post-warranty pathways and data.</p>
       
       <div className="region-grid">

@@ -16,6 +16,7 @@ export default function SamsungWasherFillPage() {
       title="Samsung washer 4C or 4E: what to check when it won’t fill"
       intro="On Samsung washers that use these codes, 4C and 4E mean the washer is having trouble filling. Check the water supply and hose setup before paying for a replacement inlet valve."
       region="usa"
+      compactHeader
       manufacturer="Samsung"
     >
       <nav className="topic-list" aria-label="Skip to your next step">

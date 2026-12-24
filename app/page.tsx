@@ -77,7 +77,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
-      <section className="page-hero">
+      <section className="section-heading overview-heading">
         <h1>Appliance stopped working? Find your next step.</h1>
         <p className="lede">
           Start with the error code or symptom. Find out what you can check,

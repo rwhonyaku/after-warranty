@@ -16,8 +16,8 @@ export default function HotpointHub() {
 
   return (
     <div className="brand-hub">
-      <h2>Hotpoint Out-of-Warranty Reference</h2>
       <p>Data for Hotpoint "Essential" line appliances (managed by GE in US / Whirlpool in UK).</p>
+      <h1 className="overview-heading">Hotpoint Out-of-Warranty Reference</h1>
       
       <div className="region-grid">
         {regions.map((region) => (

@@ -18,7 +18,7 @@ export default function KitchenAidHub() {
 
   return (
     <div className="brand-hub">
-      <h2>KitchenAid Out-of-Warranty Reference</h2>
+      <h1 className="overview-heading">KitchenAid Out-of-Warranty Reference</h1>
       <p>Select your region for technical reference on KitchenAid post-warranty logistics.</p>
       
       <div className="region-grid">

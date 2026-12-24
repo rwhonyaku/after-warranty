@@ -18,6 +18,7 @@ export default function LgWasherOePage() {
       title="LG front-load washer OE error: when to check the drain or call for service"
       intro="OE means your LG front-load washer could not drain properly. Before paying for a pump, check whether the drain hose or filter is restricting flow."
       region="usa"
+      compactHeader
       manufacturer="LG"
     >
       <nav className="topic-list" aria-label="Skip to your next step">

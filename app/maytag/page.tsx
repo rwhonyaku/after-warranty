@@ -18,7 +18,7 @@ export default function MaytagHub() {
 
   return (
     <div className="brand-hub">
-      <h2>Maytag Out-of-Warranty Reference</h2>
+      <h1 className="overview-heading">Maytag Out-of-Warranty Reference</h1>
       <p>Technical summaries for Maytag appliances outside the initial labor period.</p>
       
       <div className="region-grid">
