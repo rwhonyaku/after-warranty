@@ -32,7 +32,7 @@ export default function HowThisSiteWorksPage() {
       <PolicyTable headers={methodData.headers} rows={methodData.rows} />
 
       <section className="grid-2">
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>Where our guidance comes from</h2>
           <p>
             After-Warranty.com is independent of appliance manufacturers.
@@ -41,7 +41,7 @@ export default function HowThisSiteWorksPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>What to verify before paying</h2>
           <ul>
             <li>Model-specific warranty terms.</li>

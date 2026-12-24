@@ -13,7 +13,7 @@ export default function AboutPage() {
       </header>
 
       <section className="section-stack">
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>What we do</h2>
           <p>
             We organize brand-specific information around the questions people
@@ -22,7 +22,7 @@ export default function AboutPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>What we do not do</h2>
           <ul>
             <li>We do not act as a manufacturer, repair shop, or diagnostic service.</li>
@@ -31,7 +31,7 @@ export default function AboutPage() {
           </ul>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>How pages are built</h2>
           <p>
             Pages are grounded in official support and warranty materials where

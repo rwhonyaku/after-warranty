@@ -13,7 +13,7 @@ export default function DisclaimerPage() {
       </header>
 
       <section className="section-stack">
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>Not professional advice</h2>
           <p>
             Site content is informational only. It is not legal, financial,
@@ -22,7 +22,7 @@ export default function DisclaimerPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>Calculator estimates</h2>
           <p>
             The calculator compares upfront cost per year using your numbers.
@@ -31,7 +31,7 @@ export default function DisclaimerPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>No manufacturer affiliation</h2>
           <p>
             After-Warranty.com is not affiliated with the manufacturers named on
@@ -40,7 +40,7 @@ export default function DisclaimerPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>Verify current details</h2>
           <p>
             Coverage terms, pricing, parts availability, and service options can

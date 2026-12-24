@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       </header>
 
       <section className="section-stack">
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>What this site is for</h2>
           <p>
             After-Warranty.com publishes consumer-reference content about
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>Calculator use</h2>
           <p>
             Calculator inputs and results stay in your browser. When a
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>Analytics, logs, and third-party services</h2>
           <p>
             Our hosting provider may process technical information such as
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
           </p>
         </article>
 
-        <article className="info-section">
+        <article className="info-section utility-box">
           <h2>External links</h2>
           <p>
             This site links to manufacturer and support sources for verification
