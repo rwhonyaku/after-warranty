@@ -7,19 +7,14 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="eyebrow">About the site</div>
-        <h1>Independent help for post-warranty questions.</h1>
-        <p className="lede">
-          After-Warranty.com is a consumer-reference website focused on what
-          happens after manufacturer coverage ends. The goal is to make repair
-          options, support pathways, and cost tradeoffs easier to understand.
-        </p>
-      </section>
+      <header className="section-heading utility-heading">
+        <h1>About After-Warranty.com</h1>
+        <p>Independent guidance for appliance owners deciding what to check, when to call for service, and whether a repair is worth paying for.</p>
+      </header>
 
       <section className="section-stack">
         <article className="info-section">
-          <h3>What we do</h3>
+          <h2>What we do</h2>
           <p>
             We organize brand-specific information around the questions people
             usually have after purchase: what support still exists, what repair
@@ -28,7 +23,7 @@ export default function AboutPage() {
         </article>
 
         <article className="info-section">
-          <h3>What we do not do</h3>
+          <h2>What we do not do</h2>
           <ul>
             <li>We do not act as a manufacturer, repair shop, or diagnostic service.</li>
             <li>We do not provide binding quotes, legal advice, or safety-critical instructions.</li>
@@ -37,7 +32,7 @@ export default function AboutPage() {
         </article>
 
         <article className="info-section">
-          <h3>How pages are built</h3>
+          <h2>How pages are built</h2>
           <p>
             Pages are grounded in official support and warranty materials where
             possible, then edited into plain-English guidance that is easier to

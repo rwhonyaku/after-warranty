@@ -7,18 +7,14 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="eyebrow">Privacy</div>
-        <h1>Basic privacy information for this site.</h1>
-        <p className="lede">
-          After-Warranty.com is an informational website. This page explains the
-          basic privacy expectations that apply when readers browse the site.
-        </p>
-      </section>
+      <header className="section-heading utility-heading">
+        <h1>Privacy</h1>
+        <p>How After-Warranty.com handles calculator usage, analytics, and technical information.</p>
+      </header>
 
       <section className="section-stack">
         <article className="info-section">
-          <h3>What this site is for</h3>
+          <h2>What this site is for</h2>
           <p>
             After-Warranty.com publishes consumer-reference content about
             post-warranty support, repair costs, and replace-versus-repair
@@ -28,26 +24,27 @@ export default function PrivacyPage() {
         </article>
 
         <article className="info-section">
-          <h3>Personal information</h3>
+          <h2>Calculator use</h2>
           <p>
-            This site is not currently built around user accounts or reader
-            submissions. If that changes later, this page should be updated so
-            the privacy language matches the live features of the site.
+            Calculator inputs and results stay in your browser. When a
+            calculation succeeds, the site records a completion with the guide
+            identifier and groups completions by week.
           </p>
         </article>
 
         <article className="info-section">
-          <h3>Analytics, logs, and third-party services</h3>
+          <h2>Analytics, logs, and third-party services</h2>
           <p>
-            Like most websites, hosting providers and site tools may process
-            basic technical data such as page requests, browser details,
-            referring pages, and general usage patterns. Those services may
-            have their own privacy terms.
+            Our hosting provider may process technical information such as
+            page requests and browser details. The site loads Google Tag
+            Manager. Google Analytics, when enabled through it, may use
+            cookies and collect page views, referring pages, and device
+            information. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from websites that use its services</a>.
           </p>
         </article>
 
         <article className="info-section">
-          <h3>External links</h3>
+          <h2>External links</h2>
           <p>
             This site links to manufacturer and support sources for verification
             and context. Once a reader leaves After-Warranty.com, the privacy
@@ -55,14 +52,6 @@ export default function PrivacyPage() {
           </p>
         </article>
 
-        <article className="info-section">
-          <h3>Future updates</h3>
-          <p>
-            If site features expand to include forms, newsletters, advertising,
-            or other user-facing tools, this page should be revised so it stays
-            aligned with the site as it actually works.
-          </p>
-        </article>
       </section>
     </>
   );

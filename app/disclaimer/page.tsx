@@ -7,20 +7,14 @@ export const metadata = {
 export default function DisclaimerPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="eyebrow">Disclaimer</div>
-        <h1>Important limits on the information provided here.</h1>
-        <p className="lede">
-          After-Warranty.com is an independent reference website. Information is
-          provided to help readers understand post-warranty issues more clearly,
-          but it should not be treated as a substitute for official support,
-          local service advice, or professional judgment.
-        </p>
-      </section>
+      <header className="section-heading utility-heading">
+        <h1>Disclaimer</h1>
+        <p>Use these guides to understand your options and confirm model-specific details with the manufacturer or a qualified service provider.</p>
+      </header>
 
       <section className="section-stack">
         <article className="info-section">
-          <h3>Not professional advice</h3>
+          <h2>Not professional advice</h2>
           <p>
             Site content is informational only. It is not legal, financial,
             safety, or repair advice, and it should not be the only basis for a
@@ -29,7 +23,16 @@ export default function DisclaimerPage() {
         </article>
 
         <article className="info-section">
-          <h3>No manufacturer affiliation</h3>
+          <h2>Calculator estimates</h2>
+          <p>
+            The calculator compares upfront cost per year using your numbers.
+            It cannot predict appliance lifespan and excludes future repairs
+            and running costs.
+          </p>
+        </article>
+
+        <article className="info-section">
+          <h2>No manufacturer affiliation</h2>
           <p>
             After-Warranty.com is not affiliated with the manufacturers named on
             this site. Brand names and trademarks belong to their respective
@@ -38,7 +41,7 @@ export default function DisclaimerPage() {
         </article>
 
         <article className="info-section">
-          <h3>Verify current details</h3>
+          <h2>Verify current details</h2>
           <p>
             Coverage terms, pricing, parts availability, and service options can
             change. Readers should confirm current details directly with official

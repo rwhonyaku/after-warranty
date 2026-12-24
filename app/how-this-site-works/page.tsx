@@ -20,30 +20,29 @@ export default function HowThisSiteWorksPage() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="eyebrow">How to use this site</div>
-        <h1>Read these pages as decision support, not official policy.</h1>
-        <p className="lede">
-          After-Warranty.com is meant to make post-warranty questions easier to
-          understand. Pages summarize common patterns, compare support options,
-          and highlight the details that often matter most.
+      <header className="section-heading utility-heading">
+        <h1>How this site works</h1>
+        <p>
+          Start with your appliance&apos;s symptom or error code. Check what
+          you can safely rule out, then compare repair and replacement if you
+          have a quote.
         </p>
-      </section>
+      </header>
 
       <PolicyTable headers={methodData.headers} rows={methodData.rows} />
 
       <section className="grid-2">
         <article className="info-section">
-          <h3>What we prioritize</h3>
-          <ul>
-            <li>Clear answers first.</li>
-            <li>Visible sourcing.</li>
-            <li>Useful structure over filler.</li>
-          </ul>
+          <h2>Where our guidance comes from</h2>
+          <p>
+            After-Warranty.com is independent of appliance manufacturers.
+            Guides link to manufacturer sources for model-specific checks,
+            warranty terms, and service information.
+          </p>
         </article>
 
         <article className="info-section">
-          <h3>What you should still verify</h3>
+          <h2>What to verify before paying</h2>
           <ul>
             <li>Model-specific warranty terms.</li>
             <li>Current repair pricing.</li>

@@ -391,6 +391,14 @@ li + li {
   color: var(--text-muted);
 }
 
+.utility-heading h1 {
+  max-width: none;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+
 .faq-answer-grid {
   display: grid;
   gap: 18px;
