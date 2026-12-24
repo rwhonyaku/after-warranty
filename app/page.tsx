@@ -94,7 +94,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="find-your-problem" className="info-section">
+      <section id="find-your-problem" className="info-section home-section">
         <h2>Find your problem</h2>
         <div className="topic-list">
           <Link href="/samsung/washer-5c-5e/usa">Samsung washer won’t drain (5C or 5E)</Link>
@@ -106,7 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="browse-by-brand" className="section-stack">
+      <section id="browse-by-brand" className="section-stack home-section">
         <div className="section-heading">
           <div className="eyebrow">Current brand coverage</div>
           <h2>Browse by brand</h2>

@@ -404,7 +404,8 @@ li + li {
   line-height: 1.55;
 }
 
-.utility-box h2 {
+.utility-box h2,
+.home-section h2 {
   font-family: inherit;
   font-size: 1.125rem;
   line-height: 1.3;
